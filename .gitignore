@@ -1,0 +1,58 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------- Virtual environments ----------
+venv/
+.venv/
+env/
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Frontend ----------
+node_modules/
+dist/
+build/
+
+# ---------- Large datasets (folders kept via .gitkeep) ----------
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+# ---------- Model artifacts ----------
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# ---------- Logs and temporary files ----------
+logs/
+*.log
+tmp/
+*.tmp
+
+# ---------- Editors (shared VS Code settings stay tracked) ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+*.code-workspace
+.idea/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini

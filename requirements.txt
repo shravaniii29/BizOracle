@@ -1,0 +1,8 @@
+# BizOracle - Python 3.11
+# Minimal starting set. Each library is added in the phase that first needs it.
+
+pandas>=2.1
+numpy>=1.26
+pyarrow>=14.0
+python-dotenv>=1.0
+pytest>=8.0
