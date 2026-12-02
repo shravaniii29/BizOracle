@@ -1,9 +1,10 @@
 """BizOracle's single definition of revenue.
 
 Every component that reports revenue must use these definitions: the answer
-key (now), the PostgreSQL queries behind the dashboard (Stage 3) and the
-agent's query tools (Stage 5). Stage 3 adds a parity test that compares the
-SQL results with ``revenue_metrics`` below on the same clean data.
+key, the Stage 3 analytics package (which wraps these functions and has parity
+tests against them), the agent's tools (which call the analytics package) and,
+in the later serving stage, the PostgreSQL queries behind the dashboard, which
+get a parity test against ``revenue_metrics`` below on the same clean data.
 
 Reporting convention
 --------------------

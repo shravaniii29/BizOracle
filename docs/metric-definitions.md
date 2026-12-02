@@ -1,7 +1,8 @@
 # BizOracle metric definitions
 
 These definitions apply everywhere BizOracle reports revenue: the evaluation
-answer key, the dashboard and the AI agent's query tools. The reference
+answer key, the Stage 3 analytics package, the AI agent's tools and, later, the
+dashboard. The reference
 implementation is `core/metrics.py`; any SQL or API version must give the same
 results on the same data.
 
@@ -43,9 +44,11 @@ processed in May–June 2026 relate to sales made before May.
 
 ## How consistency is kept
 
-- **Stage 1 (now):** the answer key is built with `core/metrics.py`. Tests compare
+- **Stages 1–2:** the answer key is built with `core/metrics.py`. Tests compare
   it with an independent recalculation and with hand-worked examples.
-- **Stage 3:** dashboard SQL queries get a parity test. It must give the same
-  figures as `core/metrics.py` on the same data.
-- **Stage 5:** the agent's tools call the same backend query functions, so they
-  report the same figures as the dashboard.
+- **Stage 3:** the `analytics/` package wraps `core/metrics.py` and never
+  redefines revenue. Parity tests check it gives the same figures for every
+  month, category and channel. The agent's tools call the analytics package, so
+  they report the same figures.
+- **Serving stage (later):** dashboard SQL queries get a parity test. It must give
+  the same figures as `core/metrics.py` on the same data.

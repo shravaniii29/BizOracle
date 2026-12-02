@@ -43,8 +43,9 @@ ANSWER_KEY_FILE = ANSWER_KEY_FOLDER + ".json"
 FORBIDDEN_MODULES = ("evaluation", "pipeline.generate")
 ALLOWED_TO_ACCESS = ("evaluation", "pipeline/generate", "tests")
 NOT_PROJECT_CODE = {".venv", "venv", "env", "node_modules", ".git", "__pycache__", "data", ".pytest_cache"}
-# Backup copies of replaced files (not importable, not runtime code); the live files are scanned.
-NOT_PROJECT_PATHS = ("Claude outputs/checkpoint-2.3-backup",)
+# Backup copies of replaced files, kept in "Claude outputs/checkpoint-<version>-backup/" folders
+# (not importable, not runtime code); the live files are scanned.
+BACKUP_PARENT = "Claude outputs"
 SUSPICIOUS_COLUMN_WORDS = ("inject", "issue", "anomal", "truth", "dirty", "is_error", "corrupt")
 
 
@@ -94,6 +95,12 @@ def find_access_violations(source: str) -> list[str]:
     return problems
 
 
+def _is_checkpoint_backup(relative: Path) -> bool:
+    parts = relative.parts
+    return (len(parts) > 2 and parts[0] == BACKUP_PARENT
+            and parts[1].startswith("checkpoint-") and parts[1].endswith("-backup"))
+
+
 def _restricted_python_files() -> list[Path]:
     """Every project Python file except the allow-listed folders."""
     files = []
@@ -101,7 +108,7 @@ def _restricted_python_files() -> list[Path]:
         relative = path.relative_to(PROJECT_ROOT)
         if NOT_PROJECT_CODE.intersection(relative.parts):
             continue
-        if any(relative.as_posix().startswith(skipped + "/") for skipped in NOT_PROJECT_PATHS):
+        if _is_checkpoint_backup(relative):
             continue
         if any(relative.as_posix().startswith(allowed + "/") for allowed in ALLOWED_TO_ACCESS):
             continue
@@ -154,6 +161,14 @@ def test_restricted_scope_covers_all_other_project_code():
     restricted = {p.relative_to(PROJECT_ROOT).as_posix() for p in _restricted_python_files()}
     assert "core/metrics.py" in restricted and "pipeline/__init__.py" in restricted
     assert not any(p.startswith(("evaluation/", "pipeline/generate/", "tests/")) for p in restricted)
+
+
+def test_only_checkpoint_backup_folders_are_skipped():
+    assert _is_checkpoint_backup(Path("Claude outputs/checkpoint-3.0-backup/core/metrics.py"))
+    assert _is_checkpoint_backup(Path("Claude outputs/checkpoint-2.3-backup/pipeline/quality/contracts.py"))
+    assert not _is_checkpoint_backup(Path("Claude outputs/verify_cleaning.py"))
+    assert not _is_checkpoint_backup(Path("core/checkpoint-3.0-backup/metrics.py"))
+    assert not _is_checkpoint_backup(Path("Claude outputs/stage-2.2-detection-backup-contract-1.1.0/x.py"))
 
 
 def test_restricted_code_has_no_access_to_answer_key():
