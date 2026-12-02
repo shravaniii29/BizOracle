@@ -1,0 +1,201 @@
+business_id,product_id,sku,name,category,subcategory,unit_cost,list_price
+fashion_retail,P0001,FR-DRE-0001,Classic Wrap Dress - Maroon,Dresses,Wrap Dress,640.78,1399.00
+fashion_retail,P0002,FR-DRE-0002,Relaxed Mini Dress - Black,Dresses,Mini Dress,748.77,1699.00
+fashion_retail,P0003,FR-DRE-0003,Floral Maxi Dress - Beige,Dresses,Maxi Dress,1566.91,3599.00
+fashion_retail,P0004,FR-DRE-0004,Striped Maxi Dress - Indigo,Dresses,Maxi Dress,1500.68,3199.00
+fashion_retail,P0005,FR-DRE-0005,Floral Wrap Dress - Maroon,Dresses,Wrap Dress,1198.52,3099.00
+fashion_retail,P0006,FR-DRE-0006,Embroidered Maxi Dress - Maroon,Dresses,Maxi Dress,1894.60,4099.00
+fashion_retail,P0007,FR-DRE-0007,Floral Midi Dress - Black,Dresses,Midi Dress,1587.52,3699.00
+fashion_retail,P0008,FR-DRE-0008,Embroidered Mini Dress - Teal,Dresses,Mini Dress,2068.13,4399.00
+fashion_retail,P0009,FR-DRE-0009,Floral Shirt Dress - Teal,Dresses,Shirt Dress,715.05,1599.00
+fashion_retail,P0010,FR-DRE-0010,Essential Wrap Dress - Black,Dresses,Wrap Dress,623.77,1599.00
+fashion_retail,P0011,FR-DRE-0011,Vintage Midi Dress - Navy,Dresses,Midi Dress,1861.45,3999.00
+fashion_retail,P0012,FR-DRE-0012,Cotton Shirt Dress - Mustard,Dresses,Shirt Dress,1570.04,3399.00
+fashion_retail,P0013,FR-DRE-0013,Linen Shirt Dress - Mustard,Dresses,Shirt Dress,889.03,1999.00
+fashion_retail,P0014,FR-DRE-0014,Classic Wrap Dress - Beige,Dresses,Wrap Dress,1323.71,2799.00
+fashion_retail,P0015,FR-DRE-0015,Essential Wrap Dress - Olive,Dresses,Wrap Dress,1100.32,2699.00
+fashion_retail,P0016,FR-DRE-0016,Striped Maxi Dress - Rose,Dresses,Maxi Dress,1373.07,2999.00
+fashion_retail,P0017,FR-DRE-0017,Vintage Mini Dress - Olive,Dresses,Mini Dress,1527.24,3199.00
+fashion_retail,P0018,FR-DRE-0018,Essential Midi Dress - Black,Dresses,Midi Dress,1603.94,3799.00
+fashion_retail,P0019,FR-DRE-0019,Essential Maxi Dress - Navy,Dresses,Maxi Dress,1183.86,3099.00
+fashion_retail,P0020,FR-DRE-0020,Striped Shirt Dress - Teal,Dresses,Shirt Dress,996.34,2199.00
+fashion_retail,P0021,FR-DRE-0021,Cotton Midi Dress - Beige,Dresses,Midi Dress,668.78,1599.00
+fashion_retail,P0022,FR-DRE-0022,Slim Shirt Dress - Olive,Dresses,Shirt Dress,1650.16,3899.00
+fashion_retail,P0023,FR-DRE-0023,Pleated Maxi Dress - Rose, Dresses ,,1090.97,2699.00
+fashion_retail,P0024,FR-DRE-0024,Linen Mini Dress - Black,Dress,Mini Dress,603.94,1399.00
+fashion_retail,P0025,FR-DRE-0025,Cotton Wrap Dress - Mustard,Dresses,Wrap Dress,1294.81,3399.00
+fashion_retail,P0026,FR-DRE-0026,Floral Wrap Dress - White,Dresses,Wrap Dress,1712.18,4499.00
+fashion_retail,P0027,FR-DRE-0027,Slim Shirt Dress - White,Dresses,Shirt Dress,1218.22,2899.00
+fashion_retail,P0028,FR-DRE-0028,Vintage Wrap Dress - Olive,Dresses,Wrap Dress,850.61,2199.00
+fashion_retail,P0029,FR-DRE-0029,Essential Wrap Dress - Maroon,Dresses,Wrap Dress,1236.20,2899.00
+fashion_retail,P0030,FR-DRE-0030,Linen Mini Dress - Maroon,Dresses,Mini Dress,1932.37,4099.00
+fashion_retail,P0031,FR-DRE-0031,Striped Maxi Dress - White,Dresses,Maxi Dress,826.99,2099.00
+fashion_retail,P0032,FR-DRE-0032,Vintage Maxi Dress - Teal,Dresses,Maxi Dress,1839.61,4399.00
+fashion_retail,P0033,FR-DRE-0033,Essential Maxi Dress - Mustard,Dresses,Maxi Dress,1951.67,4399.00
+fashion_retail,P0034,FR-DRE-0034,Relaxed Wrap Dress - Olive,Dresses,Wrap Dress,1874.48,4699.00
+fashion_retail,P0035,FR-DRE-0035,Cotton Midi Dress - Beige,DRESSES,Midi Dress,670.82,1499.00
+fashion_retail,P0036,FR-DRE-0036,Cotton Wrap Dress - Mustard,Dresses,,2137.12,4699.00
+fashion_retail,P0037,FR-DRE-0037,Embroidered Shirt Dress - Mustard,Dresses,Shirt Dress,2252.93,4899.00
+fashion_retail,P0038,FR-DRE-0038,Pleated Maxi Dress - Black,Dresses,Maxi Dress,1894.04,4299.00
+fashion_retail,P0039,FR-DRE-0039,Vintage Wrap Dress - Mustard,Dresses,Wrap Dress,575.90,1399.00
+fashion_retail,P0040,FR-DRE-0040,Striped Shirt Dress - Mustard,Dresses,Shirt Dress,1725.93,4399.00
+fashion_retail,P0041,FR-DRE-0041,Floral Shirt Dress - White,Dresses,Shirt Dress,1600.45,3699.00
+fashion_retail,P0042,FR-DRE-0042,Slim Wrap Dress - Teal,Dresses,Wrap Dress,1429.84,3399.00
+fashion_retail,P0043,FR-DRE-0043,Essential Midi Dress - Black,Dresses,Midi Dress,764.78,1899.00
+fashion_retail,P0044,FR-DRE-0044,Slim Midi Dress - Indigo,DRESSES,Midi Dress,1881.27,3999.00
+fashion_retail,P0045,FR-DRE-0045,Embroidered Wrap Dress - Olive,Dresses,Wrap Dress,1342.34,3299.00
+fashion_retail,P0046,FR-DRE-0046,Essential Mini Dress - Olive,Dresses,Mini Dress,1278.36,2899.00
+fashion_retail,P0047,FR-DRE-0047,Printed Wrap Dress - Rose,Dresses,Wrap Dress,1310.03,2999.00
+fashion_retail,P0048,FR-DRE-0048,Cotton Shirt Dress - Mustard,Dresses,Shirt Dress,1600.77,3999.00
+fashion_retail,P0049,FR-DRE-0049,Linen Mini Dress - Navy,Dress,Mini Dress,960.70,2299.00
+fashion_retail,P0050,FR-DRE-0050,Striped Midi Dress - Olive,Dresses,Midi Dress,1530.47,3699.00
+fashion_retail,P0051,FR-DRE-0051,Vintage Midi Dress - Indigo,Dresses,Midi Dress,1538.37,3899.00
+fashion_retail,P0052,FR-DRE-0052,Printed Shirt Dress - Olive,Dresses,Shirt Dress,2089.31,4699.00
+fashion_retail,P0053,FR-DRE-0053,Classic Shirt Dress - Black,Dresses,Shirt Dress,1887.30,4799.00
+fashion_retail,P0054,FR-DRE-0054,Cotton Maxi Dress - Black,DRESSES,Maxi Dress,624.60,1599.00
+fashion_retail,P0055,FR-DRE-0055,Pleated Shirt Dress - Teal,Dresses,Shirt Dress,1859.43,4199.00
+fashion_retail,P0056,FR-DRE-0056,Vintage Mini Dress - Indigo,Dresses,Mini Dress,1490.35,3699.00
+fashion_retail,P0057,FR-DRE-0057,Classic Midi Dress - Maroon,Dresses,Midi Dress,1963.59,4299.00
+fashion_retail,P0058,FR-DRE-0058,Cotton Mini Dress - Beige,Dresses,Mini Dress,1421.77,3699.00
+fashion_retail,P0059,FR-DRE-0059,Relaxed Wrap Dress - Mustard,Dresses,Wrap Dress,1821.97,3999.00
+fashion_retail,P0060,FR-DRE-0060,Slim Wrap Dress - Indigo,Dresses,Wrap Dress,2237.75,4699.00
+fashion_retail,P0061,FR-DRE-0061,Pleated Mini Dress - Beige,Dresses,Mini Dress,1542.93,3499.00
+fashion_retail,P0062,FR-DRE-0062,Embroidered Mini Dress - Indigo,Dresses,Mini Dress,2058.06,4899.00
+fashion_retail,P0063,FR-DRE-0063,Embroidered Wrap Dress - Indigo,Dresses,Wrap Dress,1697.09,4199.00
+fashion_retail,P0064,FR-DRE-0064,Floral Midi Dress - Maroon,Dresses,Midi Dress,1445.73,3599.00
+fashion_retail,P0065,FR-DRE-0065,Striped Wrap Dress - Maroon,dresses,Wrap Dress,1609.93,3799.00
+fashion_retail,P0066,FR-DRE-0066,Striped Mini Dress - Beige,Dresses,Mini Dress,888.08,2299.00
+fashion_retail,P0067,FR-DRE-0067,Printed Mini Dress - Teal,Dresses,Mini Dress,2013.20,4799.00
+fashion_retail,P0068,FR-DRE-0068,Striped Maxi Dress - Olive,Dresses,Maxi Dress,1615.43,3799.00
+fashion_retail,P0069,FR-DRE-0069,Slim Wrap Dress - White,Dresses,Wrap Dress,1485.87,3699.00
+fashion_retail,P0070,FR-DRE-0070,Slim Wrap Dress - Rose,dresses,Wrap Dress,1031.85,2199.00
+fashion_retail,P0071,FR-TOP-0071,Relaxed Crop Top - Teal,tops,Crop Top,295.73,799.00
+fashion_retail,P0072,FR-TOP-0072,Slim Blouse - Teal,Tops,Blouse,235.86,599.00
+fashion_retail,P0073,FR-TOP-0073,Linen T-Shirt - Maroon,Tops,T-Shirt,599.65,1699.00
+fashion_retail,P0074,FR-TOP-0074,Embroidered Tunic - Indigo,Tops,Tunic,525.51,1299.00
+fashion_retail,P0075,FR-TOP-0075,Slim Tunic - Maroon,Tops,Tunic,512.48,1399.00
+fashion_retail,P0076,FR-TOP-0076,Striped Shirt - White,Tops,Shirt,765.12,1899.00
+fashion_retail,P0077,FR-TOP-0077,Pleated Tunic - Maroon,Tops,Tunic,788.96,1899.00
+fashion_retail,P0078,FR-TOP-0078,Relaxed Crop Top - Maroon, Tops ,Crop Top,552.56,1499.00
+fashion_retail,P0079,FR-TOP-0079,Printed Crop Top - Navy,Tops,Crop Top,702.77,1799.00
+fashion_retail,P0080,FR-TOP-0080,Linen T-Shirt - Rose,Tops,T-Shirt,222.79,599.00
+fashion_retail,P0081,FR-TOP-0081,Slim Tunic - Navy,Tops,Tunic,889.55,1999.00
+fashion_retail,P0082,FR-TOP-0082,Striped Tunic - Rose,Tops,Tunic,698.87,1899.00
+fashion_retail,P0083,FR-TOP-0083,Printed Shirt - Maroon,Top,Shirt,559.18,1499.00
+fashion_retail,P0084,FR-TOP-0084,Essential Crop Top - Beige, Tops ,Crop Top,612.38,1499.00
+fashion_retail,P0085,FR-TOP-0085,Striped Tunic - Mustard,Tops,Tunic,875.01,1999.00
+fashion_retail,P0086,FR-TOP-0086,Relaxed Crop Top - Teal,Tops,Crop Top,651.12,1499.00
+fashion_retail,P0087,FR-TOP-0087,Printed Blouse - Mustard,Tops,Blouse,754.32,1799.00
+fashion_retail,P0088,FR-TOP-0088,Linen T-Shirt - Mustard,Tops,T-Shirt,634.70,1699.00
+fashion_retail,P0089,FR-TOP-0089,Essential Blouse - White,Tops,Blouse,526.86,1399.00
+fashion_retail,P0090,FR-TOP-0090,Linen Crop Top - Rose,Top,Crop Top,330.11,799.00
+fashion_retail,P0091,FR-TOP-0091,Essential T-Shirt - Olive,Tops,T-Shirt,345.50,899.00
+fashion_retail,P0092,FR-TOP-0092,Striped Crop Top - Olive,Tops,Crop Top,685.96,1599.00
+fashion_retail,P0093,FR-TOP-0093,Linen Tunic - Maroon,Tops,Tunic,512.95,1199.00
+fashion_retail,P0094,FR-TOP-0094,Floral Shirt - Indigo,Tops,Shirt,747.06,1699.00
+fashion_retail,P0095,FR-TOP-0095,Printed Shirt - Beige,Tops,Shirt,262.95,699.00
+fashion_retail,P0096,FR-TOP-0096,Embroidered T-Shirt - Teal,Tops,T-Shirt,233.43,599.00
+fashion_retail,P0097,FR-TOP-0097,Relaxed Tunic - Beige,Tops,Tunic,448.71,1199.00
+fashion_retail,P0098,FR-TOP-0098,Vintage Shirt - Teal,Tops,Shirt,554.15,1399.00
+fashion_retail,P0099,FR-TOP-0099,Essential Tunic - White,Tops,Tunic,504.93,1299.00
+fashion_retail,P0100,FR-TOP-0100,Linen Tunic - Navy,Tops,Tunic,772.72,1799.00
+fashion_retail,P0101,FR-TOP-0101,Relaxed Blouse - White,Tops,Blouse,472.34,1099.00
+fashion_retail,P0102,FR-TOP-0102,Linen Shirt - Olive,TOPS,Shirt,330.38,899.00
+fashion_retail,P0103,FR-TOP-0103,Slim Crop Top - Teal,tops,Crop Top,362.60,899.00
+fashion_retail,P0104,FR-TOP-0104,Vintage Blouse - Teal,Tops,Blouse,415.06,999.00
+fashion_retail,P0105,FR-TOP-0105,Floral Tunic - Beige,Tops,Tunic,471.18,1299.00
+fashion_retail,P0106,FR-TOP-0106,Embroidered Shirt - Indigo,tops,Shirt,472.31,1099.00
+fashion_retail,P0107,FR-TOP-0107,Pleated Blouse - White,Tops,Blouse,355.11,799.00
+fashion_retail,P0108,FR-TOP-0108,Vintage Crop Top - Beige,Tops,Crop Top,739.68,1899.00
+fashion_retail,P0109,FR-TOP-0109,Floral Shirt - Olive,Tops,Shirt,334.31,799.00
+fashion_retail,P0110,FR-TOP-0110,Striped Crop Top - Mustard,Top,Crop Top,181.74,499.00
+fashion_retail,P0111,FR-TOP-0111,Vintage Crop Top - Black,Tops,Crop Top,493.40,1199.00
+fashion_retail,P0112,FR-TOP-0112,Floral Tunic - Beige,TOPS,Tunic,704.10,1699.00
+fashion_retail,P0113,FR-TOP-0113,Relaxed Crop Top - Maroon,Tops,Crop Top,232.43,599.00
+fashion_retail,P0114,FR-TOP-0114,Cotton T-Shirt - Teal,Tops,T-Shirt,350.28,899.00
+fashion_retail,P0115,FR-TOP-0115,Classic T-Shirt - Maroon,Tops,T-Shirt,387.88,999.00
+fashion_retail,P0116,FR-TOP-0116,Pleated Shirt - Mustard,Tops,Shirt,673.15,1499.00
+fashion_retail,P0117,FR-TOP-0117,Linen T-Shirt - Black,TOPS,T-Shirt,708.95,1899.00
+fashion_retail,P0118,FR-TOP-0118,Striped Tunic - Navy,Tops,Tunic,573.21,1299.00
+fashion_retail,P0119,FR-TOP-0119,Linen Blouse - Rose,Tops,,710.44,1599.00
+fashion_retail,P0120,FR-TOP-0120,Embroidered T-Shirt - Beige,TOPS,T-Shirt,544.18,1299.00
+fashion_retail,P0121,FR-TOP-0121,Linen Crop Top - Indigo,Tops,Crop Top,301.70,699.00
+fashion_retail,P0122,FR-TOP-0122,Striped Crop Top - Teal,Top,Crop Top,695.80,1799.00
+fashion_retail,P0123,FR-TOP-0123,Essential Tunic - Navy,Tops,Tunic,184.02,499.00
+fashion_retail,P0124,FR-TOP-0124,Linen Blouse - Black,Tops,Blouse,775.47,1799.00
+fashion_retail,P0125,FR-TOP-0125,Embroidered T-Shirt - Rose,TOPS,T-Shirt,741.78,1899.00
+fashion_retail,P0126,FR-TOP-0126,Floral Shirt - Olive,Tops,Shirt,434.83,999.00
+fashion_retail,P0127,FR-TOP-0127,Essential Crop Top - Rose,Tops,Crop Top,348.64,899.00
+fashion_retail,P0128,FR-TOP-0128,Embroidered Blouse - Indigo,Tops,Blouse,284.83,699.00
+fashion_retail,P0129,FR-TOP-0129,Essential Shirt - Mustard,Tops,Shirt,676.44,1899.00
+fashion_retail,P0130,FR-TOP-0130,Slim Shirt - Olive,Tops,Shirt,299.28,699.00
+fashion_retail,P0131,FR-TOP-0131,Floral Tunic - Teal,Tops,Tunic,567.66,1299.00
+fashion_retail,P0132,FR-TOP-0132,Linen Crop Top - Olive,Tops,Crop Top,363.06,899.00
+fashion_retail,P0133,FR-TOP-0133,Printed Crop Top - Maroon,Tops,Crop Top,197.32,499.00
+fashion_retail,P0134,FR-TOP-0134,Striped Blouse - Beige,Tops,Blouse,177.02,499.00
+fashion_retail,P0135,FR-TOP-0135,Slim Crop Top - Rose,Tops,,603.63,1699.00
+fashion_retail,P0136,FR-TOP-0136,Relaxed Shirt - Black,Tops,Shirt,478.65,1099.00
+fashion_retail,P0137,FR-TOP-0137,Embroidered Tunic - Indigo,Tops,Tunic,403.94,1099.00
+fashion_retail,P0138,FR-TOP-0138,Embroidered Crop Top - White,Tops,Crop Top,508.98,1299.00
+fashion_retail,P0139,FR-TOP-0139,Striped Shirt - Navy,Tops,Shirt,736.21,1699.00
+fashion_retail,P0140,FR-TOP-0140,Embroidered Crop Top - Rose,Tops,Crop Top,775.45,1799.00
+fashion_retail,P0141,FR-TOP-0141,Vintage T-Shirt - Olive,Tops,T-Shirt,699.89,1899.00
+fashion_retail,P0142,FR-TOP-0142,Printed Tunic - Maroon,Tops,Tunic,359.36,899.00
+fashion_retail,P0143,FR-TOP-0143,Vintage Tunic - Navy,Tops,Tunic,297.18,699.00
+fashion_retail,P0144,FR-TOP-0144,Essential Blouse - Maroon,Tops,Blouse,325.10,799.00
+fashion_retail,P0145,FR-TOP-0145,Relaxed Blouse - White,Tops,Blouse,677.38,1699.00
+fashion_retail,P0146,FR-TOP-0146,Embroidered Shirt - Indigo,Tops,Shirt,451.44,1199.00
+fashion_retail,P0147,FR-TOP-0147,Pleated Crop Top - Olive,Tops,Crop Top,436.99,999.00
+fashion_retail,P0148,FR-TOP-0148,Linen Crop Top - Rose,Tops,Crop Top,633.20,1499.00
+fashion_retail,P0149,FR-TOP-0149,Relaxed Shirt - Black,Tops,Shirt,521.45,1299.00
+fashion_retail,P0150,FR-TOP-0150,Cotton Tunic - Teal,Tops,Tunic,359.41,899.00
+fashion_retail,P0151,FR-TOP-0151,Striped Crop Top - Indigo,TOPS,Crop Top,682.32,1899.00
+fashion_retail,P0152,FR-TOP-0152,Embroidered Blouse - Beige,Tops,Blouse,470.71,1299.00
+fashion_retail,P0153,FR-TOP-0153,Pleated Blouse - Beige,Tops,Blouse,670.38,1799.00
+fashion_retail,P0154,FR-TOP-0154,Floral Crop Top - White,Tops,Crop Top,560.52,1299.00
+fashion_retail,P0155,FR-TOP-0155,Striped Shirt - Navy,Tops,Shirt,628.15,1699.00
+fashion_retail,P0156,FR-TOP-0156,Printed Tunic - Rose,Tops,Tunic,237.68,599.00
+fashion_retail,P0157,FR-TOP-0157,Essential T-Shirt - White,Tops,T-Shirt,427.26,1199.00
+fashion_retail,P0158,FR-TOP-0158,Linen Blouse - Maroon,Tops,Blouse,491.12,1399.00
+fashion_retail,P0159,FR-TOP-0159,Essential Tunic - Navy,Tops,Tunic,399.19,899.00
+fashion_retail,P0160,FR-TOP-0160,Printed T-Shirt - Maroon,Tops,T-Shirt,352.13,899.00
+fashion_retail,P0161,FR-DEN-0161,Linen Wide-Leg Jeans - Olive,Denim,Wide-Leg Jeans,1742.07,3699.00
+fashion_retail,P0162,FR-DEN-0162,Floral Skinny Jeans - Indigo,Denim,Skinny Jeans,1563.67,3499.00
+fashion_retail,P0163,FR-DEN-0163,Vintage Skinny Jeans - Indigo,Denim,Skinny Jeans,1503.40,3199.00
+fashion_retail,P0164,FR-DEN-0164,Relaxed Denim Jacket - Navy,denim,Denim Jacket,1136.65,2599.00
+fashion_retail,P0165,FR-DEN-0165,Pleated Denim Jacket - Maroon,Denim,Denim Jacket,1064.50,2499.00
+fashion_retail,P0166,FR-DEN-0166,Striped Straight Jeans - Teal,denim,Straight Jeans,1041.42,2299.00
+fashion_retail,P0167,FR-DEN-0167,Linen Skinny Jeans - Teal,Denim,Skinny Jeans,1182.74,2899.00
+fashion_retail,P0168,FR-DEN-0168,Striped Denim Jacket - Rose,denim,Denim Jacket,1603.86,3899.00
+fashion_retail,P0169,FR-DEN-0169,Essential Denim Skirt - Maroon,Denims,Denim Skirt,1414.71,3299.00
+fashion_retail,P0170,FR-DEN-0170,Printed Straight Jeans - Teal,Denim,Straight Jeans,1637.74,3599.00
+fashion_retail,P0171,FR-DEN-0171,Linen Denim Jacket - Mustard,Denim,Denim Jacket,1242.61,2899.00
+fashion_retail,P0172,FR-DEN-0172,Linen Skinny Jeans - White,Denim,Skinny Jeans,978.93,2199.00
+fashion_retail,P0173,FR-DEN-0173,Slim Wide-Leg Jeans - Black,Denim,Wide-Leg Jeans,1555.55,3799.00
+fashion_retail,P0174,FR-DEN-0174,Classic Wide-Leg Jeans - Navy,DENIM,Wide-Leg Jeans,1633.86,3899.00
+fashion_retail,P0175,FR-DEN-0175,Vintage Denim Skirt - Indigo,Denim,Denim Skirt,1575.39,3799.00
+fashion_retail,P0176,FR-DEN-0176,Printed Denim Jacket - Beige,Denim,Denim Jacket,1314.11,2899.00
+fashion_retail,P0177,FR-DEN-0177,Printed Straight Jeans - Mustard,Denim,Straight Jeans,1123.19,2599.00
+fashion_retail,P0178,FR-DEN-0178,Printed Straight Jeans - Maroon,Denim,Straight Jeans,979.28,2399.00
+fashion_retail,P0179,FR-DEN-0179,Vintage Straight Jeans - Rose,Denim,Straight Jeans,1393.94,3099.00
+fashion_retail,P0180,FR-DEN-0180,Pleated Skinny Jeans - Indigo,Denim,Skinny Jeans,1050.34,2299.00
+fashion_retail,P0181,FR-DEN-0181,Pleated Skinny Jeans - Black,Denim,Skinny Jeans,1246.47,2499.00
+fashion_retail,P0182,FR-DEN-0182,Slim Straight Jeans - Teal,Denim,Straight Jeans,793.42,1699.00
+fashion_retail,P0183,FR-DEN-0183,Essential Denim Skirt - Navy,Denim,Denim Skirt,1060.04,2599.00
+fashion_retail,P0184,FR-DEN-0184,Classic Straight Jeans - Maroon,Denim,Straight Jeans,1474.69,2999.00
+fashion_retail,P0185,FR-DEN-0185,Vintage Skinny Jeans - Teal, Denim ,Skinny Jeans,1784.84,3599.00
+fashion_retail,P0186,FR-DEN-0186,Printed Denim Skirt - Teal,Denim,Denim Skirt,1005.47,2299.00
+fashion_retail,P0187,FR-DEN-0187,Printed Denim Skirt - Black,DENIM,Denim Skirt,1617.46,3999.00
+fashion_retail,P0188,FR-DEN-0188,Vintage Wide-Leg Jeans - Indigo,Denim,Wide-Leg Jeans,939.31,1999.00
+fashion_retail,P0189,FR-DEN-0189,Printed Denim Skirt - Teal,Denim,Denim Skirt,1877.95,3799.00
+fashion_retail,P0190,FR-DEN-0190,Slim Wide-Leg Jeans - Black,Denim,Wide-Leg Jeans,1063.16,2499.00
+fashion_retail,P0191,FR-DEN-0191,Cotton Wide-Leg Jeans - Olive,Denim,Wide-Leg Jeans,1490.05,3499.00
+fashion_retail,P0192,FR-DEN-0192,Vintage Skinny Jeans - Beige,Denim,Skinny Jeans,1320.37,2799.00
+fashion_retail,P0193,FR-DEN-0193,Vintage Wide-Leg Jeans - Beige,Denim,Wide-Leg Jeans,1605.05,3399.00
+fashion_retail,P0194,FR-DEN-0194,Floral Wide-Leg Jeans - Beige,Denim,Wide-Leg Jeans,1805.33,3999.00
+fashion_retail,P0195,FR-DEN-0195,Classic Skinny Jeans - Beige,Denim,Skinny Jeans,1320.04,3199.00
+fashion_retail,P0196,FR-DEN-0196,Printed Straight Jeans - Black,Denim,Straight Jeans,1343.92,3199.00
+fashion_retail,P0197,FR-DEN-0197,Embroidered Skinny Jeans - Black,Denim,Skinny Jeans,1565.08,3899.00
+fashion_retail,P0198,FR-DEN-0198,Printed Denim Skirt - Navy,Denim,Denim Skirt,943.48,2299.00
+fashion_retail,P0199,FR-DEN-0199,Floral Denim Jacket - White,Denim,Denim Jacket,1280.51,2799.00
+fashion_retail,P0200,FR-DEN-0200,Embroidered Wide-Leg Jeans - Black,Denim,Wide-Leg Jeans,1699.91,3699.00

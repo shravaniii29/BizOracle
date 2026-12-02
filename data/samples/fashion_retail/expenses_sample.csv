@@ -1,0 +1,201 @@
+business_id,expense_id,expense_date,category,vendor,amount,description
+fashion_retail,E00001,2026-01-01,rent,Phoenix Mall Estates,3200000.00,Store rent
+fashion_retail,E00002,2026-01-02,logistics,BlueDart Logistics,37158.73,Online order shipping
+fashion_retail,E00003,2026-01-02,packaging,PackRight Supplies,11303.97,Bags and packaging
+fashion_retail,E00004,2026-01-03,logistics,BlueDart Logistics,38084.90,Online order shipping
+fashion_retail,E00005,2026-01-03,packaging,PackRight Supplies,12940.32,Bags and packaging
+fashion_retail,E00006,2026-01-04,logistics,BlueDart Logistics,53802.32,Online order shipping
+fashion_retail,E00007,2026-01-04,packaging,PackRight Supplies,17354.38,Bags and packaging
+fashion_retail,E00008,2026-01-05,logistics,BlueDart Logistics,46183.15,Online order shipping
+fashion_retail,E00009,2026-01-05,packaging,PackRight Supplies,14502.13,Bags and packaging
+fashion_retail,E00010,2026-01-05,software,RetailPOS Cloud,85000.00,POS and e-commerce subscriptions
+fashion_retail,E00011,2026-01-06,logistics,BlueDart Logistics,"Rs. 39,634",Online order shipping
+fashion_retail,E00012,2026-01-06,packaging,PackRight Supplies,12672.40,Bags and packaging
+fashion_retail,E00013,2026-01-07,logistics,BlueDart Logistics,35017.63,Online order shipping
+fashion_retail,E00014,2026-01-07,packaging,,11241.33,Bags and packaging
+fashion_retail,E00015,2026-01-08,logistics,BlueDart Logistics,33453.61,Online order shipping
+fashion_retail,E00016,2026-01-08,packaging,PackRight Supplies,11016.33,Bags and packaging
+fashion_retail,E00017,2026-01-09,logistics,BlueDart Logistics,42746.83,Online order shipping
+fashion_retail,E00018,2026-01-09,packaging,PackRight Supplies,12942.01,Bags and packaging
+fashion_retail,E00019,2026-01-10,logistics,BlueDart Logistics,42805.23,Online order shipping
+fashion_retail,E00020,2026-01-10,packaging,PackRight Supplies,14382.38,Bags and packaging
+fashion_retail,E00021,2026-01-10,utilities,MSEB Power,398196.35,Electricity and water
+fashion_retail,E00022,2026-01-11,logistics,BlueDart Logistics,54061.16,Online order shipping
+fashion_retail,E00023,2026-01-11,other,PrintHub,36631.09,Signage and printing
+fashion_retail,E00024,2026-01-11,packaging,PackRight Supplies,"Rs. 14,989",Bags and packaging
+fashion_retail,E00025,2026-01-12,logistics,BlueDart Logistics,48259.04,Online order shipping
+fashion_retail,E00026,2026-01-12,packaging,PackRight Supplies,14477.14,Bags and packaging
+fashion_retail,E00027,2026-01-13,logistics,BlueDart Logistics,33736.76,Online order shipping
+fashion_retail,E00028,2026-01-13,packaging,PackRight Supplies,9637.47,Bags and packaging
+fashion_retail,E00029,2026-01-14,logistics,BlueDart Logistics,38017.16,Online order shipping
+fashion_retail,E00030,2026-01-14,packaging,PackRight Supplies,9815.73,Bags and packaging
+fashion_retail,E00031,2026-01-15,logistics,BlueDart Logistics,38038.28,Online order shipping
+fashion_retail,E00032,2026-01-15,packaging,PackRight Supplies,12346.90,Bags and packaging
+fashion_retail,E00033,2026-01-16,logistics,BlueDart Logistics,37983.57,Online order shipping
+fashion_retail,E00034,2026-01-16,packaging,PackRight Supplies,13821.07,Bags and packaging
+fashion_retail,E00035,2026-01-17,logistics,BlueDart Logistics,37780.13,Online order shipping
+fashion_retail,E00036,2026-01-17,other,SecureGuard,11971.92,Security services
+fashion_retail,E00037,2026-01-17,packaging,PackRight Supplies,10816.05,Bags and packaging
+fashion_retail,E00038,2026-01-18,logistics,BlueDart Logistics,51954.59,Online order shipping
+fashion_retail,E00039,2026-01-18,packaging,PackRight Supplies,16112.26,Bags and packaging
+fashion_retail,E00040,2026-01-19,logistics,BlueDart Logistics,43594.44,Online order shipping
+fashion_retail,E00041,2026-01-19,packaging,PackRight Supplies,13800.82,Bags and packaging
+fashion_retail,E00042,2026-01-20,logistics,BlueDart Logistics,32255.26,Online order shipping
+fashion_retail,E00043,2026-01-20,other,PrintHub,24091.17,Signage and printing
+fashion_retail,E00044,2026-01-20,packaging,PackRight Supplies,9228.60,Bags and packaging
+fashion_retail,E00045,2026-01-21,logistics,BlueDart Logistics,29595.55,Online order shipping
+fashion_retail,E00046,2026-01-21,packaging,PackRight Supplies,8768.95,Bags and packaging
+fashion_retail,E00047,2026-01-22,logistics,BlueDart Logistics,34615.89,Online order shipping
+fashion_retail,E00048,2026-01-22,other,CleanPro Services,21039.00,Housekeeping
+fashion_retail,E00049,2026-01-22,packaging,PackRight Supplies,10666.16,Bags and packaging
+fashion_retail,E00050,2026-01-23,logistics,BlueDart Logistics,35652.58,Online order shipping
+fashion_retail,E00051,2026-01-23,other,FixIt Maintenance,21174.99,Store maintenance
+fashion_retail,E00052,2026-01-23,packaging,PackRight Supplies,11928.74,Bags and packaging
+fashion_retail,E00053,2026-01-24,logistics,BlueDart Logistics,43619.27,Online order shipping
+fashion_retail,E00054,2026-01-24,packaging,PackRight Supplies,15074.54,Bags and packaging
+fashion_retail,E00055,2026-01-25,logistics,BlueDart Logistics,43120.88,Online order shipping
+fashion_retail,E00056,2026-01-25,packaging,PackRight Supplies,15673.67,Bags and packaging
+fashion_retail,E00057,2026-01-26,logistics,BlueDart Logistics,41861.98,Online order shipping
+fashion_retail,E00058,2026-01-26,packaging,PackRight Supplies,14166.10,Bags and packaging
+fashion_retail,E00059,2026-01-27,logistics,BlueDart Logistics,35028.80,Online order shipping
+fashion_retail,E00060,2026-01-27,packaging,PackRight Supplies,10815.64,Bags and packaging
+fashion_retail,E00061,2026-01-28,logistics,BlueDart Logistics,41598.99,Online order shipping
+fashion_retail,E00062,2026-01-28,other,CleanPro Services,35824.04,Housekeeping
+fashion_retail,E00063,2026-01-28,packaging,PackRight Supplies,11203.87,Bags and packaging
+fashion_retail,E00064,2026-01-29,logistics,BlueDart Logistics,36436.52,Online order shipping
+fashion_retail,E00065,2026-01-29,packaging,,12885.46,Bags and packaging
+fashion_retail,E00066,2026-01-30,logistics,BlueDart Logistics,37091.77,Online order shipping
+fashion_retail,E00067,2026-01-30,packaging,PackRight Supplies,11302.79,Bags and packaging
+fashion_retail,E00068,2026-01-31,logistics,BlueDart Logistics,34306.60,Online order shipping
+fashion_retail,E00069,2026-01-31,packaging,PackRight Supplies,10650.76,Bags and packaging
+fashion_retail,E00070,2026-01-31,salaries,Payroll,5410406.72,Staff salaries
+fashion_retail,E00071,2026-02-01,logistics,BlueDart Logistics,40410.00,Online order shipping
+fashion_retail,E00072,2026-02-01,other,HDFC Bank,20476.44,Bank charges
+fashion_retail,E00073,2026-02-01,packaging,,14804.25,Bags and packaging
+fashion_retail,E00074,2026-02-01,rent,Phoenix Mall Estates,3200000.00,Store rent
+fashion_retail,E00075,2026-02-02,logistics,BlueDart Logistics,38522.03,Online order shipping
+fashion_retail,E00076,2026-02-02,packaging,PackRight Supplies,13032.38,Bags and packaging
+fashion_retail,E00077,2026-02-03,logistics,BlueDart Logistics,33445.68,Online order shipping
+fashion_retail,E00078,2026-02-03,other,,29002.27,Housekeeping
+fashion_retail,E00079,2026-02-03,packaging,PackRight Supplies,10109.13,Bags and packaging
+fashion_retail,E00080,2026-02-04,logistics,BlueDart Logistics,30392.59,Online order shipping
+fashion_retail,E00081,2026-02-04,packaging,PackRight Supplies,9369.76,Bags and packaging
+fashion_retail,E00082,2026-02-05,logistics,BlueDart Logistics,33869.10,Online order shipping
+fashion_retail,E00083,2026-02-05,packaging,PackRight Supplies,10727.43,Bags and packaging
+fashion_retail,E00084,2026-02-05,software,RetailPOS Cloud,85000.00,POS and e-commerce subscriptions
+fashion_retail,E00085,2026-02-06,logistics,BlueDart Logistics,36904.07,Online order shipping
+fashion_retail,E00086,2026-02-06,packaging,PackRight Supplies,10350.48,Bags and packaging
+fashion_retail,E00087,2026-02-07,logistics,BlueDart Logistics,39957.39,Online order shipping
+fashion_retail,E00088,2026-02-07,packaging,PackRight Supplies,11367.18,Bags and packaging
+fashion_retail,E00089,2026-02-08,logistics,BlueDart Logistics,43512.91,Online order shipping
+fashion_retail,E00090,2026-02-08,packaging,PackRight Supplies,"Rs. 15,292",Bags and packaging
+fashion_retail,E00091,2026-02-09,logistics,BlueDart Logistics,35626.82,Online order shipping
+fashion_retail,E00092,2026-02-09,packaging,PackRight Supplies,12885.94,Bags and packaging
+fashion_retail,E00093,2026-02-10,logistics,BlueDart Logistics,29970.16,Online order shipping
+fashion_retail,E00094,2026-02-10,other,PrintHub,17581.31,Signage and printing
+fashion_retail,E00095,2026-02-10,packaging,PackRight Supplies,8926.13,Bags and packaging
+fashion_retail,E00096,2026-02-10,utilities,MSEB Power,400964.74,Electricity and water
+fashion_retail,E00097,2026-02-11,logistics,BlueDart Logistics,30454.90,Online order shipping
+fashion_retail,E00098,2026-02-11,packaging,,8722.50,Bags and packaging
+fashion_retail,E00099,2026-02-12,logistics,BlueDart Logistics,35422.12,Online order shipping
+fashion_retail,E00100,2026-02-12,packaging,PackRight Supplies,10451.21,Bags and packaging
+fashion_retail,E00101,2026-02-13,logistics,BlueDart Logistics,39428.58,Online order shipping
+fashion_retail,E00102,2026-02-13,packaging,PackRight Supplies,12192.52,Bags and packaging
+fashion_retail,E00103,2026-02-14,logistics,BlueDart Logistics,38457.11,Online order shipping
+fashion_retail,E00104,2026-02-14,other,PrintHub,11023.07,Signage and printing
+fashion_retail,E00105,2026-02-14,packaging,PackRight Supplies,10318.45,Bags and packaging
+fashion_retail,E00106,2026-02-15,logistics,BlueDart Logistics,43131.04,Online order shipping
+fashion_retail,E00107,2026-02-15,packaging,PackRight Supplies,13392.65,Bags and packaging
+fashion_retail,E00108,2026-02-16,logistics,BlueDart Logistics,49728.75,Online order shipping
+fashion_retail,E00109,2026-02-16,packaging,PackRight Supplies,16605.67,Bags and packaging
+fashion_retail,E00110,2026-02-17,logistics,BlueDart Logistics,32085.67,Online order shipping
+fashion_retail,E00111,2026-02-17,packaging,PackRight Supplies,10060.86,Bags and packaging
+fashion_retail,E00112,2026-02-18,logistics,BlueDart Logistics,26686.08,Online order shipping
+fashion_retail,E00113,2026-02-18,packaging,,9356.90,Bags and packaging
+fashion_retail,E00114,2026-02-19,logistics,BlueDart Logistics,39174.47,Online order shipping
+fashion_retail,E00115,2026-02-19,packaging,PackRight Supplies,12424.62,Bags and packaging
+fashion_retail,E00116,2026-02-20,logistics,BlueDart Logistics,36356.16,Online order shipping
+fashion_retail,E00117,2026-02-20,other,HDFC Bank,31549.11,Bank charges
+fashion_retail,E00118,2026-02-20,packaging,PackRight Supplies,9898.17,Bags and packaging
+fashion_retail,E00119,2026-02-21,logistics,BlueDart Logistics,36749.41,Online order shipping
+fashion_retail,E00120,2026-02-21,other,HDFC Bank,31637.14,Bank charges
+fashion_retail,E00121,2026-02-21,packaging,PackRight Supplies,12371.60,Bags and packaging
+fashion_retail,E00122,2026-02-22,logistics,BlueDart Logistics,49702.97,Online order shipping
+fashion_retail,E00123,2026-02-22,packaging,PackRight Supplies,16932.82,Bags and packaging
+fashion_retail,E00124,2026-02-23,logistics,BlueDart Logistics,44904.54,Online order shipping
+fashion_retail,E00125,2026-02-23,packaging,PackRight Supplies,13230.11,Bags and packaging
+fashion_retail,E00126,2026-02-24,logistics,BlueDart Logistics,33604.05,Online order shipping
+fashion_retail,E00127,2026-02-24,packaging,PackRight Supplies,11377.64,Bags and packaging
+fashion_retail,E00128,2026-02-25,logistics,BlueDart Logistics,30353.10,Online order shipping
+fashion_retail,E00129,2026-02-25,packaging,PackRight Supplies,9354.34,Bags and packaging
+fashion_retail,E00130,2026-02-26,logistics,BlueDart Logistics,33674.31,Online order shipping
+fashion_retail,E00131,2026-02-26,packaging,PackRight Supplies,10379.41,Bags and packaging
+fashion_retail,E00132,2026-02-27,logistics,BlueDart Logistics,31606.38,Online order shipping
+fashion_retail,E00133,2026-02-27,packaging,PackRight Supplies,12308.71,Bags and packaging
+fashion_retail,E00134,2026-02-28,logistics,BlueDart Logistics,40712.13,Online order shipping
+fashion_retail,E00135,2026-02-28,packaging,PackRight Supplies,"Rs. 12,091",Bags and packaging
+fashion_retail,E00136,2026-02-28,salaries,Payroll,5476133.89,Staff salaries
+fashion_retail,E00137,2026-03-01,logistics,BlueDart Logistics,44439.06,Online order shipping
+fashion_retail,E00138,2026-03-01,packaging,PackRight Supplies,14610.50,Bags and packaging
+fashion_retail,E00139,2026-03-01,rent,Phoenix Mall Estates,3200000.00,Store rent
+fashion_retail,E00140,2026-03-02,logistics,BlueDart Logistics,40789.24,Online order shipping
+fashion_retail,E00141,2026-03-02,packaging,PackRight Supplies,13568.46,Bags and packaging
+fashion_retail,E00142,2026-03-03,logistics,BlueDart Logistics,29219.76,Online order shipping
+fashion_retail,E00143,2026-03-03,other,CleanPro Services,36837.89,Housekeeping
+fashion_retail,E00144,2026-03-03,other,SecureGuard,21299.39,Security services
+fashion_retail,E00145,2026-03-03,packaging,PackRight Supplies,8585.84,Bags and packaging
+fashion_retail,E00146,2026-03-04,logistics,BlueDart Logistics,29996.83,Online order shipping
+fashion_retail,E00147,2026-03-04,other,HDFC Bank,22000.00,Bank charges
+fashion_retail,E00148,2026-03-04,packaging,PackRight Supplies,10607.38,Bags and packaging
+fashion_retail,E00149,2026-03-05,logistics,BlueDart Logistics,29068.92,Online order shipping
+fashion_retail,E00150,2026-03-05,packaging,PackRight Supplies,9996.58,Bags and packaging
+fashion_retail,E00151,2026-03-05,software,RetailPOS Cloud,85000.00,POS and e-commerce subscriptions
+fashion_retail,E00152,2026-03-06,logistics,BlueDart Logistics,33583.47,Online order shipping
+fashion_retail,E00153,2026-03-06,packaging,PackRight Supplies,11579.10,Bags and packaging
+fashion_retail,E00154,2026-03-07,logistics,BlueDart Logistics,35848.56,Online order shipping
+fashion_retail,E00155,2026-03-07,packaging,PackRight Supplies,10936.76,Bags and packaging
+fashion_retail,E00156,2026-03-08,logistics,,39230.92,Online order shipping
+fashion_retail,E00157,2026-03-08,packaging,PackRight Supplies,14290.60,Bags and packaging
+fashion_retail,E00158,2026-03-09,logistics,BlueDart Logistics,41669.22,Online order shipping
+fashion_retail,E00159,2026-03-09,packaging,PackRight Supplies,14215.82,Bags and packaging
+fashion_retail,E00160,2026-03-10,logistics,BlueDart Logistics,39073.95,Online order shipping
+fashion_retail,E00161,2026-03-10,packaging,PackRight Supplies,12219.64,Bags and packaging
+fashion_retail,E00162,2026-03-10,utilities,MSEB Power,401489.48,Electricity and water
+fashion_retail,E00163,2026-03-11,logistics,BlueDart Logistics,32414.43,Online order shipping
+fashion_retail,E00164,2026-03-11,packaging,PackRight Supplies,106914.90,Bags and packaging
+fashion_retail,E00165,2026-03-12,logistics,BlueDart Logistics,33717.62,Online order shipping
+fashion_retail,E00166,2026-03-12,packaging,PackRight Supplies,8867.32,Bags and packaging
+fashion_retail,E00167,2026-03-13,logistics,BlueDart Logistics,36232.05,Online order shipping
+fashion_retail,E00168,2026-03-13,packaging,PackRight Supplies,10516.01,Bags and packaging
+fashion_retail,E00169,2026-03-14,logistics,BlueDart Logistics,36226.61,Online order shipping
+fashion_retail,E00170,2026-03-14,packaging,PackRight Supplies,11621.48,Bags and packaging
+fashion_retail,E00171,2026-03-15,logistics,BlueDart Logistics,40188.20,Online order shipping
+fashion_retail,E00172,2026-03-15,packaging,PackRight Supplies,15712.29,Bags and packaging
+fashion_retail,E00173,2026-03-16,logistics,BlueDart Logistics,36350.07,Online order shipping
+fashion_retail,E00174,2026-03-16,packaging,PackRight Supplies,12884.61,Bags and packaging
+fashion_retail,E00175,2026-03-17,logistics,BlueDart Logistics,32533.43,Online order shipping
+fashion_retail,E00176,2026-03-17,packaging,PackRight Supplies,10477.96,Bags and packaging
+fashion_retail,E00177,2026-03-18,logistics,BlueDart Logistics,30818.13,Online order shipping
+fashion_retail,E00178,2026-03-18,packaging,PackRight Supplies,9761.06,Bags and packaging
+fashion_retail,E00179,2026-03-19,logistics,BlueDart Logistics,39875.56,Online order shipping
+fashion_retail,E00180,2026-03-19,packaging,PackRight Supplies,11394.25,Bags and packaging
+fashion_retail,E00181,2026-03-20,logistics,BlueDart Logistics,33291.03,Online order shipping
+fashion_retail,E00182,2026-03-20,packaging,PackRight Supplies,11157.43,Bags and packaging
+fashion_retail,E00183,2026-03-21,logistics,BlueDart Logistics,40080.27,Online order shipping
+fashion_retail,E00184,2026-03-21,packaging,PackRight Supplies,12695.61,Bags and packaging
+fashion_retail,E00185,2026-03-22,logistics,BlueDart Logistics,41761.72,Online order shipping
+fashion_retail,E00186,2026-03-22,packaging,PackRight Supplies,13387.55,Bags and packaging
+fashion_retail,E00187,2026-03-23,logistics,BlueDart Logistics,47479.20,Online order shipping
+fashion_retail,E00188,2026-03-23,packaging,PackRight Supplies,14226.65,Bags and packaging
+fashion_retail,E00189,2026-03-24,logistics,BlueDart Logistics,33617.78,Online order shipping
+fashion_retail,E00190,2026-03-24,packaging,PackRight Supplies,10661.97,Bags and packaging
+fashion_retail,E00191,2026-03-25,logistics,BlueDart Logistics,34263.19,Online order shipping
+fashion_retail,E00192,2026-03-25,other,HDFC Bank,33419.32,Bank charges
+fashion_retail,E00193,2026-03-25,packaging,PackRight Supplies,11850.70,Bags and packaging
+fashion_retail,E00194,2026-03-26,logistics,BlueDart Logistics,32507.21,Online order shipping
+fashion_retail,E00195,2026-03-26,packaging,PackRight Supplies,11693.63,Bags and packaging
+fashion_retail,E00196,2026-03-27,logistics,BlueDart Logistics,38477.17,Online order shipping
+fashion_retail,E00197,2026-03-27,packaging,PackRight Supplies,12326.72,Bags and packaging
+fashion_retail,E00198,2026-03-28,logistics,BlueDart Logistics,35499.89,Online order shipping
+fashion_retail,E00199,2026-03-28,packaging,PackRight Supplies,11939.76,Bags and packaging
+fashion_retail,E00200,2026-03-29,logistics,BlueDart Logistics,38790.11,Online order shipping
