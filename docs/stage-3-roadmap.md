@@ -1,7 +1,14 @@
 # BizOracle — Stage 3 roadmap (Business Intelligence Foundation)
 
-**Status: APPROVED (3 December 2026). This is the binding source of truth for Stage 3.** Scope changes, architectural
+**Status: APPROVED (3 December 2026); REVISED (3 December 2026, R-9 to R-21). This is the binding source of truth
+for Stage 3 and for the serving and frontend checkpoints (S1, F1) placed inside it.** Scope changes, architectural
 changes or new decisions need your explicit approval and are recorded in §7.
+
+**Revision summary:** CP 3.1 is complete. CP 3.2 is split into 3.2a and 3.2b. The serving layer (S1) and the first
+frontend (F1) now come straight after Agent v0.1 and before any ML. Forecasting is the primary ML checkpoint; anomaly
+detection and inactivity risk are optional and never block the rest. The feature checkpoint, K-Means and the PyTorch
+autoencoder are removed. The approved decisions below remain as recorded; where a revision supersedes part of one,
+§7 says so.
 
 **Companion:** `stage-3-kpi-catalogue.md`, which defines every KPI.
 
@@ -26,6 +33,9 @@ and the validation gate at PASS_WITH_WARNINGS.
 | D-10 | **New top-level packages** `analytics/` and `features/` |
 | D-11 | **Persisted outputs** (marts, features, model outputs) go to Parquet under `data/analytics/<business>/`, with input fingerprints, and are git-ignored |
 | D-12 | **Leakage rule:** detector and model design never consults the generator's anomaly or issue code, or the answer-key contents. Evaluation against the key happens only through `evaluation/`, after configurations are frozen, and once |
+
+Revised later (see §7): D-8 by R-10 (serving moves before ML, still outside the Stage 3 analytics packages), D-9 by
+R-14 (no PyTorch), and the multi-agent stage of R-5 by R-11.
 
 ---
 
@@ -59,6 +69,12 @@ and the validation gate at PASS_WITH_WARNINGS.
     - Pandas only: no database, no caching layer, no DuckDB, no task queue.
     - Fashion Retail only. Settings are keyed by business ID, but nothing is generalised for other businesses yet.
     - Each dependency is added in the checkpoint that first needs it.
+    - PostgreSQL arrives only in S1, as a **read model** for serving (R-10): it stores loaded marts, model scores and
+      application state, and never computes a KPI.
+11. **Fixed dataset as-of date (R-18).** The data covers 2026-01-01 to 2026-06-30. Every calculation, default and
+    label that needs "now" uses the dataset as-of date, 2026-06-30, taken from the business window in
+    `core.businesses` (its end date). It is a property of the dataset, never the system clock and never presented as
+    the real current date (the UI says "data as of 30 June 2026").
 
 ---
 
@@ -85,10 +101,23 @@ LangGraph, tools only       ──► data/analytics/<b>/features/
                                    └──► data/analytics/<b>/models/*.parquet ──► tools get_anomalies / get_forecast
 ```
 
-Later stages, not part of Stage 3:
-- **Multi-agent:** Investigator, Reporter and a supervisor.
-- **Serving:** PostgreSQL, SQLAlchemy and FastAPI, with SQL-vs-pandas parity tests.
-- **Frontend:** React, Vite, CSS Modules/plain CSS and Recharts.
+**Revised (R-10, R-11, R-14):** the `ml/` box now covers forecasting (CP 3.5, mandatory) and the optional anomaly
+detection (CP 3.6) and inactivity risk (CP 3.7); there is no PyTorch. Serving and the frontend are placed before ML:
+
+```
+analytics/ (KPIs, tools, grounding, marts) ── agents/analyst (LangGraph, tools only)
+        │ marts + model scores (Parquet, fingerprinted)            │ in process
+        ▼                                                          ▼
+backend/ loader ──► PostgreSQL (read model: marts, scores, agent runs) ◄── SQLAlchemy ── FastAPI
+                                                                                          │
+                                                          frontend/ React + Vite + Recharts
+```
+
+- **Stage 4, serving and frontend (S1, F1):** PostgreSQL, SQLAlchemy and FastAPI, then React, Vite, CSS
+  Modules/plain CSS and Recharts. Dashboard endpoints read loaded marts through SQLAlchemy; detail, drill-down and
+  agent endpoints call `analytics.tools` in process. Both return the same result objects. No KPI is re-implemented in
+  SQL, so there is no SQL-vs-pandas KPI parity: the loader reconciles row counts and fingerprints instead.
+- **Multi-agent work is dropped** (R-11).
 
 ---
 
@@ -124,9 +153,9 @@ Every checkpoint follows the same workflow:
 
 Each checkpoint must leave the full suite green, apart from the known skip.
 
-**Mandatory:** 3.0 to 3.8. **Optional:** 3.9.
+**Mandatory:** 3.0 to 3.5, S1, F1, 3.8 and R. **Optional:** 3.6 and 3.7 (R-17). CP 3.0 and CP 3.1 are complete.
 
-### CP 3.0 — Decisions, catalogue and documentation fixes (mandatory, documentation only)
+### CP 3.0 — Decisions, catalogue and documentation fixes (mandatory, documentation only) — DONE
 
 | | |
 |---|---|
@@ -139,7 +168,7 @@ Each checkpoint must leave the full suite green, apart from the known skip.
 | **Exit** | Documentation reviewed; full suite green; no file outside the manifest changed |
 | **Excluded** | Any code |
 
-### CP 3.1 — Analytics core, plus revenue, product and returns KPIs (mandatory)
+### CP 3.1 — Analytics core, plus revenue, product and returns KPIs (mandatory) — DONE
 
 | | |
 |---|---|
@@ -153,125 +182,162 @@ Each checkpoint must leave the full suite green, apart from the known skip.
 | **Exit** | All tests green; parity exact; expected values approved; `analytics/` is the only reader of processed Parquet (enforced by a test that searches the code) |
 | **Excluded** | Other KPI families, tools, marts on disk, ML, agents, API, database |
 
-### CP 3.2 — Inventory, customers, marketing, expenses and profitability KPIs (mandatory)
+### CP 3.2a — Inventory and customer KPIs (mandatory)
 
 | | |
 |---|---|
 | **Entry** | CP 3.1 merged |
-| **Scope** | **Inventory:** stockout days and rate, below-reorder, days of cover, sell-through, inventory value, turnover. **Customers:** active, new, repeat rate, recency, inactive (D-2), `no_purchase_in_window` status (R-6), revenue per customer, top-decile share. **Marketing:** CTR, CPC, CPM, acquisition-attributed CAC, cohort revenue and attributed return on spend (D-3; signups up to 2026-06-01, R-7). **Expenses:** by category, MoM and trailing-3-month change, expense-to-revenue. **Profitability:** COGS, gross profit and margin, realised gross profit (D-4), operating profit (monthly) |
-| **Files** | `analytics/kpis/inventory.py`, `customers.py`, `marketing.py`, `expenses.py`, `profitability.py`; updates to `catalogue.py`, `report.py`; tests `tests/analytics/test_inventory.py`, `test_customers.py`, `test_marketing.py`, `test_expenses.py`, `test_profitability.py` |
+| **Scope** | **Inventory:** `stockout_days`, `stockout_rate`, `below_reorder`, `days_of_cover`, `shortage_list`, `inventory_value`. **Customers:** `active_customers`, `new_customers`, `repeat_rate`, `recency_days`, `customer_status` (D-2, R-6), `inactive_customers`, `revenue_per_customer`. Definitions as in the catalogue (§7, §9); `sell_through`, `inventory_turnover` and `top_decile_share` are removed (catalogue §15) |
+| **Files** | `analytics/kpis/inventory.py`, `analytics/kpis/customers.py`; additions to `analytics/catalogue.py` and `analytics/report.py`; tests `tests/analytics/test_inventory.py`, `test_customers.py` |
 | **Dependencies** | None new |
-| **Tests** | Tiny datasets per family; inventory figures agree with the 2.4 reconciliation (units sold = processed + quarantined); attribution labels present on every marketing result; maturity exclusions; empty `customer_id` excluded from customer KPIs, with coverage reported; slow-test expected values extended |
-| **Deliverables** | The complete KPI catalogue implemented |
-| **Exit** | Catalogue coverage test (every catalogue ID has a function and a test); expected values approved |
+| **Tests** | Hand-worked tiny datasets per KPI; `as_of` rules (days of cover needs a 28-day history; customer status needs `as_of` ≥ 2026-03-01); empty `customer_id` excluded from customer KPIs with coverage reported; statuses partition the customer population; revenue per customer from `core.metrics`; registry text matches the catalogue; full-size candidate values printed for review, not asserted |
+| **Exit** | All tests green; candidate values reviewed against your data |
+| **Excluded** | Marketing, expenses, profitability, tools, marts |
+
+### CP 3.2b — Marketing, expense and profitability KPIs (mandatory)
+
+| | |
+|---|---|
+| **Entry** | CP 3.2a merged |
+| **Scope** | **Marketing (acquisition-channel attribution only, D-3):** `spend`, `impressions`, `clicks`, `ctr`, `cpc`, `attributed_new_customers`, `attributed_cac`, `cohort_revenue_30d` (R-7). No return on spend or ROAS of any kind (catalogue §15). **Expenses:** `expense_by_category`, `expense_change`, `rising_expenses`, `expense_to_revenue`. **Profitability:** `cogs`, `gross_profit`, `gross_margin`, `restocked_cost`, `realised_gross_profit` (D-4), `realised_gross_margin`, `opex`, `marketing_spend`, `operating_profit` (whole months) |
+| **Files** | `analytics/kpis/marketing.py`, `expenses.py`, `profitability.py`; additions to `catalogue.py`, `report.py`; tests `tests/analytics/test_marketing.py`, `test_expenses.py`, `test_profitability.py` |
+| **Dependencies** | None new |
+| **Tests** | Tiny datasets per family; the attribution label on every attributed result; R-7 cohort cut-off; the operating-profit month rule; current-unit-cost label on COGS; **catalogue coverage test:** every catalogue KPI not removed in §15 has a registered function and a test, and no removed KPI is registered |
+| **Exit** | The catalogue implemented (minus §15 removals); candidate values reviewed |
 | **Excluded** | Tools, marts, ML, agents |
 
 ### CP 3.3 — Tool contract, grounding helper and persisted marts (mandatory)
 
 | | |
 |---|---|
-| **Entry** | CP 3.2 merged |
-| **Scope** | **Tool functions with parameter validation** (catalogue §10): `list_kpis`, `get_kpi`, `get_trend`, `rank`, `compare_periods` (contribution by dimension; contributions sum to the change), `inventory_status`, `customer_activity`, `expense_changes`, `marketing_efficiency`, `data_quality_context`. All return JSON-serialisable results. **`check_grounding(text, results)`:** extracts numbers from text and verifies each matches a cited result value under defined rounding rules. **Persisted daily marts** (business-day, category-day, product-day), with fingerprints and staged publishing; CLI `python -m analytics.marts` |
-| **Files** | `analytics/tools.py`, `analytics/grounding.py`, `analytics/marts.py`; tests `tests/analytics/test_tools.py`, `test_grounding.py`, `test_marts.py`, plus isolation for the marts CLI |
+| **Entry** | CP 3.2b merged |
+| **Scope** | Tool functions with parameter validation (catalogue §12, as amended by §15): `list_kpis`, `get_kpi`, `get_trend`, `rank`, `compare_periods` (contributions by dimension sum to the change), `underperforming_categories`, `inventory_status`, `customer_activity`, `expense_changes`, `marketing_efficiency`, `data_quality_context`. `check_grounding(text, results)`. Daily marts (business-day, category-day, product-day) with fingerprints and staged publishing; CLI `python -m analytics.marts` |
+| **Files** | `analytics/tools.py`, `analytics/grounding.py`, `analytics/marts.py`; tests `tests/analytics/test_tools.py`, `test_grounding.py`, `test_marts.py`, isolation for the marts CLI |
 | **Dependencies** | None new |
-| **Tests** | Every invalid parameter rejected; tool output equals direct KPI calls; contribution identity; grounding accepts a correctly cited text and rejects an invented, altered or uncited number; mart rebuild gives byte-identical output; refusal when inputs change; rollback |
-| **Deliverables** | The agent-ready tool contract; marts in `data/analytics/<b>/marts/` |
-| **Exit** | Tools documented in the catalogue; all tests green |
+| **Tests** | Every invalid parameter refused; tool output equals direct KPI calls; contribution identity; grounding accepts a correctly cited text and rejects invented, altered or uncited numbers; mart rebuild byte-identical; refusal when inputs change; rollback |
+| **Exit** | Tools documented; all tests green |
 | **Excluded** | LangGraph, LLM calls, API, ML |
 
 ### CP 3.4 — Agent v0.1: one Analyst agent over the tools (mandatory)
 
 | | |
 |---|---|
-| **Entry** | CP 3.3 merged; you have placed a Groq API key and model name in `.env` (R-2), which I never touch |
-| **Objective** | An end-to-end question → tools → grounded answer, as early as possible |
-| **Scope** | One LangGraph Analyst agent (plan → call tools → answer). It may only use the CP 3.3 tools; there is no SQL and no file access. Answers have three sections: **Observed** (with `result_id` citations), **Hypotheses** and **Recommendations**. **The grounding check runs before every answer is returned:** an ungrounded answer is retried once, then returned with a refusal notice. The provider is configurable through `LLM_PROVIDER`. CLI `python -m agents.analyst "question"`. A **benchmark** of 15 business questions whose expected figures come from the analytics tools (not the answer key), used to check correct tool use and grounding |
-| **Files** | `agents/__init__.py`, `agents/analyst.py` (graph), `agents/tools.py` (LangChain tool wrappers over `analytics.tools`), `agents/prompts.py`, `agents/llm.py` (provider selection from `.env`), `agents/benchmark.py` with `agents/benchmark_questions.json`; tests `tests/agents/test_tools_binding.py`, `test_analyst_graph.py` (**a fake chat model**, so tests need no network), `test_grounding_enforced.py`, `test_isolation.py` |
-| **Dependencies** | `langgraph`, `langchain-core`, `langchain-groq` (R-2); `python-dotenv` is already present |
-| **Tests** | Fully offline with a fake model: tool calls are routed and validated; an ungrounded answer is caught; refusal path; no tool outside the contract; isolation. The live benchmark is a manual run, with the report kept in `Claude outputs/` |
-| **Deliverables** | A working CLI agent; benchmark report (tool-selection accuracy, grounded-answer rate) |
-| **Exit** | Offline tests green; the live benchmark has been run and its results recorded for your review. The rate is recorded, with no pass/fail threshold yet |
-| **Excluded** | Investigator, Reporter, supervisor, memory/RAG, API, UI, ML tools |
+| **Entry** | CP 3.3 merged; Groq key and model name in `.env` (R-2), which I never touch |
+| **Scope** | One LangGraph Analyst agent (R-11) with nodes for planning, tool execution, a **deterministic verifier** (`check_grounding` before every answer; one retry, then a refusal notice) and answer writing. Capabilities: a short plan before tools; iterative investigation with a step limit; recovery from tool parameter errors; clarification of ambiguous requests and refusal of out-of-scope ones; short memory within a conversation; a recorded step trace. Answers: **Observed** (with `result_id` citations), **Hypotheses**, **Recommendations**. Tools only: no SQL, no file access. CLI `python -m agents.analyst "question"`. Benchmark of about 25 questions whose expected tools and figures come from the analytics tools (never the answer key) |
+| **Files** | `agents/__init__.py`, `agents/analyst.py`, `agents/tools.py`, `agents/prompts.py`, `agents/llm.py`, `agents/benchmark.py`, `agents/benchmark_questions.json`; tests `tests/agents/test_tools_binding.py`, `test_analyst_graph.py` (fake chat model), `test_grounding_enforced.py`, `test_isolation.py` |
+| **Dependencies** | `langgraph`, `langchain-core`, `langchain-groq` |
+| **Tests** | Fully offline with a fake model: routing, tool-error recovery, verifier retry and refusal, step limit, no tool outside the contract, isolation |
+| **Exit** | Offline tests green; live benchmark run once and recorded (tool-selection accuracy, grounded-answer rate, figure correctness, refusal correctness), no pass/fail threshold |
+| **Excluded** | Multiple agents, memory beyond one conversation, RAG, API, UI, ML tools |
 
-### CP 3.5 — Feature builders as of a date (mandatory)
+### S1 — Serving layer: PostgreSQL, SQLAlchemy and FastAPI (mandatory, Stage 4)
 
 | | |
 |---|---|
-| **Entry** | CP 3.4 merged (or CP 3.3 if you deliberately reorder) |
-| **Scope** | `business_day` and `category_day` features (lags of 1/7/14 days; rolling 7/14/28-day windows; day of week; values shifted one day for forecasting); `customer_snapshot(as_of)` (RFM, tenure, purchase-gap statistics, return rate from returns with return_date ≤ as_of, discount share, online share, top-category share, loyalty tier, acquisition channel); `product_day` inventory features. Zero-filling from the inventory calendar. Persisted under `data/analytics/<b>/features/` |
-| **Files** | `features/__init__.py`, `features/daily.py`, `features/customers.py`, `features/inventory.py`, `features/build.py` (CLI); tests `tests/features/test_daily.py`, `test_customers.py`, `test_inventory.py`, `test_leakage.py`, `test_isolation.py` |
-| **Dependencies** | None new |
-| **Tests** | **Leakage:** change or delete every event after `as_of`, and the features stay byte-identical. Schema and dtypes; determinism; no `dq_flags` used (checked by searching the code) |
-| **Exit** | Leakage tests green for every builder |
-| **Excluded** | Models |
+| **Entry** | CP 3.4 merged; PostgreSQL available locally (connection string in `.env`) |
+| **Scope** | PostgreSQL as a **read model** (R-10): loaded marts with their fingerprints, a dataset metadata table (as-of date, gate, contract version, fingerprint), and application tables for agent conversations, runs, tool calls and cited results. A loader that reconciles row counts and checksums against the mart fingerprints and refuses a mismatched or stale load. FastAPI endpoints: metadata and health, KPI list, KPI, trend, rank, compare, data quality, agent ask (streamed steps) and agent run history. A single build command that runs marts and the database load in order. Documentation that still describes SQL-vs-pandas KPI parity (`README.md`, `docs/metric-definitions.md`, the `core/metrics.py` docstring, docstring only) is corrected here |
+| **Files** | `backend/` (application, settings, database models, loader, routes); tests `tests/backend/` |
+| **Dependencies** | `fastapi`, `uvicorn`, `sqlalchemy`, a PostgreSQL driver (exact packages proposed in S1) |
+| **Tests** | API tests on small test data (SQLite through SQLAlchemy for unit tests; one PostgreSQL integration test that runs when a database URL is configured); the loader refuses mismatched fingerprints; mart endpoints equal tool output for the same request; the agent endpoint streams the trace with a fake model and stores the run; OpenAPI schema generated |
+| **Exit** | All tests green; the API serves the real data locally |
+| **Excluded** | Authentication, background jobs, KPIs in SQL, ML endpoints |
 
-### CP 3.6 — Anomaly detection and customer segmentation (mandatory)
-
-| | |
-|---|---|
-| **Entry** | CP 3.5 merged; configurations frozen and recorded in a model card before evaluation |
-| **Scope** | **Anomalies:** a robust z-score baseline (median/MAD after removing day-of-week effects) vs **Isolation Forest**, both on the business-day and category-day vectors. **Segmentation:** RFM rule segments vs **K-Means** (log-scaled, standardised RFM plus tenure; k from 3 to 6, chosen by silhouette and interpretability) |
-| **Files** | `ml/__init__.py`, `ml/anomaly.py`, `ml/segmentation.py`, `ml/cards/` (model cards, Markdown); `evaluation/anomaly_eval.py`; tests `tests/ml/test_anomaly.py`, `test_segmentation.py`, `tests/evaluation/test_anomaly_eval.py` |
-| **Dependencies** | `scikit-learn` |
-| **Tests** | Determinism (fixed seeds); no future data in fitting; segmentation stability (bootstrap ARI); evaluation through the harness at event level (±1 day), precision, recall and F1, run once |
-| **Deliverables** | Model cards; scored outputs (Parquet) under `data/analytics/<b>/models/` |
-| **Exit** | Both models reported against their baselines; frozen configurations recorded |
-| **Excluded** | Forecasting, inactivity risk, PyTorch |
-
-### CP 3.7 — Revenue forecasting and inactivity risk (mandatory)
+### F1 — Frontend core (mandatory, Stage 4)
 
 | | |
 |---|---|
-| **Entry** | CP 3.6 merged; configurations frozen |
-| **Scope** | **Forecasting** of daily net sales at business and category level, 7 and 14 days ahead. Baselines: seasonal naive (same weekday last week) and the 4-week weekday mean. Model: **XGBoost** pooled across the 7 categories. Rolling-origin backtest over May–June (6 weekly folds); MAE, WAPE and skill vs seasonal naive. **Inactivity risk (D-2):** train cutoff 31 March (label: no order 1 April–31 May); test cutoff 30 April (label: no order 1 May–30 June). Baselines: a recency rule and logistic regression. Model: XGBoost. Metrics: PR-AUC, recall at the top decile, calibration |
-| **Files** | `ml/forecast.py`, `ml/inactivity.py`, model cards; tests `tests/ml/test_forecast.py`, `test_inactivity.py` |
+| **Entry** | S1 merged |
+| **Scope** | React + Vite, CSS Modules/plain CSS, Recharts. Pages: **Overview** (KPI cards with change vs the previous period, revenue trend, category breakdown, attention panel), **Products and returns** (rankings, underperforming table with both tests, return reasons, cohort return rate), **Ask BizOracle** (chat with the live step trace; numbers link to the result cards they cite; suggested questions), and a **Data trust** panel (gate, quarantine coverage, fingerprint, "data as of 30 June 2026"). Global filters: period, category, channel |
+| **Files** | `frontend/` |
+| **Dependencies** | npm packages for React, Vite, Recharts and the test tools (proposed in F1) |
+| **Tests** | Component tests (Vitest) for KPI cards, filters and the chat trace; **one end-to-end golden-path smoke test** (build, API, UI, one agent question with a fake model) |
+| **Exit** | Works from a fresh clone following the README; the golden-path test passes and stays green in every later checkpoint |
+| **Excluded** | Authentication, custom chart builders, saved dashboards, ML pages |
+
+### CP 3.5 — Revenue forecasting (mandatory, the primary ML checkpoint)
+
+| | |
+|---|---|
+| **Entry** | CP 3.4 merged (S1 and F1 may be in progress); configuration frozen in a model card before evaluation |
+| **Scope** | As-of daily features for business and category (lags 1/7/14 days, rolling 7/14/28-day windows, day of week, values shifted one day), built in this checkpoint with leakage tests (R-12). Forecasts of daily net sales, 7 and 14 days ahead. Baselines: seasonal naive and the 4-week weekday mean. Model: XGBoost pooled across the 7 categories. Rolling-origin backtest over May–June (6 weekly folds); MAE, WAPE and skill vs seasonal naive. Explanations from XGBoost's built-in per-prediction contributions (R-21) |
+| **Files** | `features/__init__.py`, `features/daily.py`; `ml/__init__.py`, `ml/forecast.py`, `ml/cards/forecast.md`; tests `tests/features/test_daily.py`, `test_leakage.py`, `tests/ml/test_forecast.py` |
 | **Dependencies** | `xgboost` |
-| **Tests** | Chronological splits asserted; no feature uses data on or after its cutoff; determinism; baselines always reported |
-| **Exit** | Model cards with honest comparisons, including "does not beat the baseline" if that's the result |
-| **Excluded** | LSTM, per-product forecasting |
+| **Tests** | Leakage: changing or deleting every event after `as_of` leaves features byte-identical; chronological splits asserted; determinism; baselines always reported; no `dq_flags` used |
+| **Exit** | Model card with an honest comparison, including "does not beat the baseline" if that is the result |
+| **Excluded** | Per-product forecasting, LSTM, tuning after evaluation |
 
-### CP 3.8 — Batch scoring, model tools and evaluation report (mandatory)
+### CP 3.6 — Anomaly detection (OPTIONAL)
 
 | | |
 |---|---|
-| **Entry** | CP 3.7 merged |
-| **Scope** | `python -m ml.score` writes anomalies, segments, forecasts and risk scores with fingerprints. New tools `get_anomalies`, `get_segments`, `get_forecast`, `get_inactivity_risk` read **only** the scored Parquet, never training. The Analyst agent gains those tools. A consolidated Stage 3 evaluation report |
-| **Files** | `ml/score.py`; `analytics/tools.py` (extended, reading model outputs through `analytics/data.py`); `agents/tools.py` (extended); `docs/stage-3-evaluation.md`; tests `tests/ml/test_score.py`, `tests/analytics/test_model_tools.py`, `tests/agents/test_model_tools_binding.py` |
+| **Entry** | CP 3.5 merged **and** you choose to do it; configuration frozen before evaluation |
+| **Scope** | Robust z-score baseline (median/MAD after removing day-of-week effects) vs Isolation Forest on business-day and category-day vectors, reusing the CP 3.5 feature conventions. Evaluated once through `evaluation/` at event level (±1 day): precision, recall, F1 |
+| **Files** | `ml/anomaly.py`, `ml/cards/anomaly.md`, `evaluation/anomaly_eval.py`; tests `tests/ml/test_anomaly.py`, `tests/evaluation/test_anomaly_eval.py` |
+| **Dependencies** | `scikit-learn` |
+| **Exit** | Both methods reported against each other; frozen configuration recorded. If done after CP 3.8, it adds its own scoring, tool and UI integration |
+
+### CP 3.7 — Inactivity risk and RFM segments (OPTIONAL)
+
+| | |
+|---|---|
+| **Entry** | CP 3.5 merged **and** you choose to do it; configuration frozen before evaluation |
+| **Scope** | **RFM rule segments:** deterministic, explainable segments from recency, frequency and monetary value as of a date (no clustering; R-13). **Inactivity risk (D-2):** rule baseline (recency) vs **logistic regression** (R-15) on `customer_snapshot(as_of)` features. **Chronological split (R-16):** train cutoff 2026-02-28 (label: no order 2026-03-01 to 2026-04-30); test cutoff 2026-04-30 (label: no order 2026-05-01 to 2026-06-30). Metrics: PR-AUC, recall at the top decile, calibration. Customers with `no_purchase_in_window` are excluded from the risk population (R-6) |
+| **Files** | `features/customers.py`, `ml/inactivity.py`, `ml/segments.py`, `ml/cards/inactivity.md`; tests `tests/features/test_customers.py`, `tests/ml/test_inactivity.py`, `test_segments.py` |
+| **Dependencies** | `scikit-learn` |
+| **Exit** | Honest comparison with the rule baseline; segment definitions documented. If done after CP 3.8, it adds its own integration |
+
+### CP 3.8 — ML integration, model tools and evaluation report (mandatory)
+
+| | |
+|---|---|
+| **Entry** | CP 3.5 and F1 merged. CP 3.6 and CP 3.7 are **not** required (R-17): whatever optional models exist are included, the rest are left out |
+| **Scope** | `python -m ml.score` writes the forecasts (and any optional model outputs) with fingerprints; the loader adds them to PostgreSQL. Model tools (`get_forecast`, and `get_anomalies`, `get_inactivity_risk`, `get_segments` only if their checkpoints were done) read the scored outputs only. The Analyst agent gains those tools. Frontend: forecast vs actual with the baseline on Overview; the **Customers and marketing** and **Operations** pages (KPI-based, plus optional model views where available). A consolidated `docs/stage-3-evaluation.md` |
+| **Files** | `ml/score.py`; extensions to `analytics/tools.py` (model outputs read through `analytics/data.py`), `agents/tools.py`, `backend/`, `frontend/`; `docs/stage-3-evaluation.md`; tests for scoring, model tools, agent binding and the new endpoints |
 | **Dependencies** | None new |
+| **Tests** | Scoring deterministic; model tools read only scored files; agent benchmark extended with model-backed questions (grounded); golden-path test green |
 | **Exit** | The agent answers model-backed questions with grounding; evaluation report reviewed |
-| **Excluded** | Serving, UI |
 
-### CP 3.9 — PyTorch autoencoder comparison (OPTIONAL)
+### R — Release and demonstration (mandatory)
 
 | | |
 |---|---|
-| **Entry** | CP 3.8 merged **and** you explicitly choose to do it |
-| **Scope** | A small dense autoencoder on the same anomaly vectors, CPU only. A three-way comparison with robust-z and Isolation Forest under the identical frozen protocol |
-| **Files** | `ml/autoencoder.py`, model card, `tests/ml/test_autoencoder.py` |
-| **Dependencies** | `torch` (CPU) |
-| **Exit** | Comparison reported; the scoring output is added only if you approve |
-| **Excluded** | LSTM, GPU-specific code |
+| **Entry** | CP 3.8 merged |
+| **Scope** | README with an architecture diagram, setup and a demo script; screenshots; model cards and the evaluation report linked; optional `docker compose` for PostgreSQL only (R-20) |
+| **Exit** | **Fresh-clone test:** clone, install, run the build command, start the API and the UI, ask three benchmark questions, within a documented time on your Windows machine |
+| **Excluded** | Authentication, deployment to a cloud host, mandatory Docker |
 
 ---
 
-## 6. Mandatory vs optional, at a glance
+## 6. Order, dependencies and priorities (revised)
 
-**Mandatory**
-- **Documentation:** 3.0.
-- **KPIs:** 3.1, 3.2.
-- **Tools, grounding and marts:** 3.3.
-- **Agent v0.1:** 3.4.
-- **Features:** 3.5.
-- **Models:**
-  - anomaly detection: robust-z vs Isolation Forest;
-  - segmentation: RFM rules vs K-Means;
-  - forecasting: seasonal naive vs XGBoost;
-  - inactivity risk: rule / logistic vs XGBoost.
-- **Scoring and evaluation:** 3.8.
+**Order:** 3.2a → 3.2b → 3.3 → 3.4 → S1 → F1 → 3.5 → 3.8 → R, with the optional 3.6 and 3.7 after 3.5 if chosen.
 
-**Optional:** the PyTorch autoencoder (3.9).
+**Dependencies**
 
-**Removed:** LSTM, ML for expense anomalies, per-product forecasting, the SQL fallback.
+| Checkpoint | Needs |
+|---|---|
+| 3.2a | 3.1 |
+| 3.2b | 3.2a |
+| 3.3 | 3.2b |
+| 3.4 | 3.3 |
+| S1 | 3.4 |
+| F1 | S1 |
+| 3.5 | 3.4 (may be built while S1 and F1 are reviewed) |
+| 3.6, 3.7 (optional) | 3.5; independent of each other; **nothing depends on them** |
+| 3.8 | 3.5 and F1 |
+| R | 3.8 |
+
+**Priorities**
+- **Mandatory:** 3.2a, 3.2b, 3.3, 3.4, S1, F1, 3.5, 3.8, R. Together these are the complete product: trusted KPIs,
+  grounded agent, API, dashboard and one evaluated ML model integrated end to end.
+- **Optional:** 3.6 (anomaly detection) and 3.7 (inactivity risk and RFM segments). If time is short, they are
+  dropped; the end-to-end path is never cut.
+
+**Removed:** the separate feature checkpoint (R-12), K-Means (R-13), the PyTorch autoencoder (R-14), multi-agent
+work (R-11), LSTM, ML for expense anomalies, per-product forecasting, the SQL fallback, KPIs in SQL (R-10).
+
+**From S1 onwards,** every checkpoint keeps the golden-path smoke test green (build, API, UI, one agent question),
+and no module counts as done until something downstream uses it.
 
 ---
 
@@ -296,10 +362,29 @@ Each checkpoint must leave the full suite green, apart from the known skip.
 
 Later changes to this roadmap are added here with their approval date.
 
+**Revision of 3 December 2026 (approved)**
+
+| # | Change | Resolution |
+|---|---|---|
+| R-9 | CP 3.2 was too wide for one reviewable package | Split into **3.2a** (inventory, customers) and **3.2b** (marketing, expenses, profitability) |
+| R-10 | Nothing demonstrable until after ML; risk of duplicated KPI logic in SQL | **S1 (serving) and F1 (frontend) move before ML**, as Stage 4 checkpoints placed after CP 3.4. D-8 still holds in that PostgreSQL, SQLAlchemy and FastAPI arrive together and outside the Stage 3 analytics packages; only their position changes. **PostgreSQL is a read model:** loaded marts, model scores and application state. No KPI is computed in SQL, so SQL-vs-pandas KPI parity is replaced by load reconciliation against fingerprints; the documents that describe the old parity are corrected in S1 |
+| R-11 | Agent architecture | **One LangGraph Analyst agent** with planning, execution, a deterministic verifier and answer nodes. The multi-agent stage (Investigator, Reporter, supervisor; R-5) is dropped. Stage 4 now means serving and frontend |
+| R-12 | A feature checkpoint without a consumer is hard to review | **Merged into the model checkpoints:** each model builds its own as-of features with leakage tests |
+| R-13 | Segmentation has no ground truth, so K-Means cannot be evaluated meaningfully | **K-Means dropped.** Explainable RFM rule segments kept (optional CP 3.7) |
+| R-14 | PyTorch autoencoder (old CP 3.9, D-9) | **Removed.** No PyTorch in the project |
+| R-15 | Model for inactivity risk | **Logistic regression** vs the rule baseline, instead of XGBoost: suits about 12,000 customers with RFM-type features, explainable and easy to calibrate |
+| R-16 | The old split (train cutoff 31 March, labels to 31 May; test cutoff 30 April) trained on outcomes not observable at the test date (temporal leakage) | **Corrected:** train cutoff 2026-02-28 with labels 2026-03-01 to 2026-04-30 (fully observable by the test cutoff); test cutoff 2026-04-30 with labels 2026-05-01 to 2026-06-30. Binding if CP 3.7 is implemented |
+| R-17 | Optional work must not block the product | **Forecasting (CP 3.5) is the mandatory primary ML checkpoint.** Anomaly detection (CP 3.6) and inactivity risk (CP 3.7) are optional; CP 3.8 needs only CP 3.5 and F1 |
+| R-18 | What "today" means | A **fixed dataset as-of date, 2026-06-30** (the end of the business window in `core.businesses`), used for every "current" calculation, default and label. Never the system clock, and never presented as the real current date |
+| R-19 | KPIs with little value, weak assumptions or a misleading reading | Six KPIs removed, recorded with reasons in the catalogue change log (§15 C-1 to C-6): `top_decile_share`, `cpm`, `sell_through`, `inventory_turnover`, `cohort_revenue_per_acquired`, `attributed_return_on_spend`. Acquisition-channel attribution rules (D-3, R-7) are unchanged; no direct campaign-to-sales relationship is implied anywhere |
+| R-20 | Infrastructure scope | Authentication and mandatory Docker are out of scope; an optional `docker compose` file for PostgreSQL may be added at release |
+| R-21 | Explaining forecasts | XGBoost's built-in per-prediction contributions; no separate `shap` dependency |
+
 ## 8. Summary of principles and decisions
 
-- **Order:** KPIs (3.1–3.2), then tools and grounding (3.3), then Agent v0.1 (3.4), then features (3.5), then models
-  (3.6–3.7), then scoring and model tools (3.8), then the optional autoencoder (3.9).
+- **Order (revised):** KPIs (3.1, 3.2a, 3.2b), then tools and grounding (3.3), then Agent v0.1 (3.4), then serving
+  (S1) and the frontend (F1), then forecasting (3.5), then ML integration (3.8) and release (R). Anomaly detection
+  (3.6) and inactivity risk (3.7) are optional.
 - **Data and revenue:**
   - pandas over the processed Parquet;
   - one reader of processed data, which refuses to load unless validation passed and the checksums match;
@@ -312,6 +397,8 @@ Later changes to this roadmap are added here with their approval date.
   before a single evaluation through `evaluation/`, and nothing is designed from the generator's anomaly code or the
   key.
 - **Outputs:** Parquet under `data/analytics/<b>/` with fingerprints, git-ignored.
-- **Agent v0.1** uses Groq, configurable through environment variables, and its tests run offline. Multi-agent work is
-  Stage 4.
-- **Infrastructure:** no PostgreSQL or FastAPI in Stage 3, no LSTM, PyTorch optional, Fashion Retail only.
+- **Agent v0.1** uses Groq, configurable through environment variables, and its tests run offline. One agent only;
+  multi-agent work is dropped.
+- **Infrastructure:** PostgreSQL, SQLAlchemy and FastAPI arrive in S1 as a read model and API (no KPIs in SQL); no
+  LSTM, no PyTorch, no authentication, no mandatory Docker; Fashion Retail only; a fixed dataset as-of date of
+  2026-06-30.

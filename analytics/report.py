@@ -11,6 +11,12 @@ Options: exactly one of --month, --week or --start/--end; filters --category, --
 (repeatable; default: every KPI that accepts the filters); --granularity day|week|month adds series of the core
 revenue KPIs; --top-n (1-50, default 10); --data-dir; --output FILE [--overwrite].
 
+KPIs computed as of a date (inventory status, customer status; CP 3.2a) use the last day of the report period as
+their as-of date, and are listed under "skipped" with the reason when that date is too early for them;
+recency_days is never requested by default (it needs a customer_id). Expense KPIs that need exactly one calendar
+month (CP 3.2b) are skipped with the reason for other periods; expense_to_revenue and operating_profit are returned
+as undefined: month_granularity_required instead.
+
 Output: one JSON document with no timestamps, so the same request on the same data gives identical bytes.
 Without --output it is printed to standard output (UTF-8). --output writes UTF-8 and refuses any path inside the
 data folder except data/analytics/, and refuses to replace an existing file unless --overwrite is given.
@@ -25,14 +31,15 @@ import sys
 from pathlib import Path
 
 from analytics import periods as P
-from analytics.catalogue import (REGISTRY, InvalidRequestError, UnknownKPIError, compute, compute_series,
-                                 get_definition)
+from analytics.catalogue import (REFUSE, REGISTRY, InvalidRequestError, UnknownKPIError, compute, compute_series,
+                                 earliest_as_of, get_definition, is_calendar_month)
 from analytics.data import AnalyticsInputError, load_dataset
 from analytics.kpis import CORE_KPIS
 from core.paths import DATA_DIR
 
 EXIT_OK, EXIT_REFUSED = 0, 1
 SEPARATE = ("underperforming_categories",)
+NEEDS_PARAMETER = {"recency_days": "needs a customer_id"}      # never requested by default
 
 
 class OutputPathError(ValueError):
@@ -51,6 +58,12 @@ def _default_requests(filters: dict, period: P.Period, top_n: int) -> tuple[list
             continue
         if kpi_id == "revenue_growth" and period.granularity == P.RANGE:
             skipped.append({"kpi_id": kpi_id, "reason": "growth needs a month, ISO week or day period"})
+            continue
+        if kpi_id in NEEDS_PARAMETER:
+            skipped.append({"kpi_id": kpi_id, "reason": NEEDS_PARAMETER[kpi_id]})
+            continue
+        if definition.month_only == REFUSE and not is_calendar_month(period):
+            skipped.append({"kpi_id": kpi_id, "reason": "needs a period that is exactly one calendar month"})
             continue
         if kpi_id == "top_products":
             requests.append((kpi_id, {"dimension": "product_id", "top_n": top_n}))
@@ -75,8 +88,22 @@ def build_report(ds, period: P.Period, filters: dict | None = None, kpis: list |
             requests.append((kpi_id, params))
     else:
         requests, skipped = _default_requests(filters, period, top_n)
-    results = [compute(ds, kpi_id, period, filters, **params).to_dict()
-               for kpi_id, params in requests if kpi_id not in SEPARATE]
+    results = []
+    for kpi_id, params in requests:
+        if kpi_id in SEPARATE:
+            continue
+        definition = get_definition(kpi_id)
+        kpi_period = period
+        if definition.as_of:                                # as-of KPIs: the report period's last day (CP 3.2a)
+            kpi_period = P.day(period.end, ds.window)
+            if kpi_period.start < earliest_as_of(definition, ds):
+                if kpis:
+                    raise InvalidRequestError(f"{kpi_id} needs as_of on or after "
+                                              f"{earliest_as_of(definition, ds).isoformat()}")
+                skipped.append({"kpi_id": kpi_id, "reason": "needs as_of on or after "
+                                f"{earliest_as_of(definition, ds).isoformat()}"})
+                continue
+        results.append(compute(ds, kpi_id, kpi_period, filters, **params).to_dict())
     series = []
     if granularity is not None:
         if granularity not in P.GRANULARITIES:

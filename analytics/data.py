@@ -23,6 +23,11 @@ ambiguous or unreadable is never placed (P-5) and is reported separately, across
 attribute cannot be determined is reported as unattributable (P-6). Removed exact duplicates are placed through
 the record they copy (the "identical to source_row N" evidence of the cleaning log, checked against the key);
 when that cannot be established, they are counted window-wide, never guessed (P-7). Duplicates are counts only.
+
+Expenses and marketing (CP 3.2b, Q-8): when a KPI lists these tables among its coverage tables, coverage also counts
+their flags and approved empty values (empty vendor) for the rows in scope, by expense_date / spend_date (and the
+marketing_channel filter for marketing). Flagged expense records stay in every total and are reported, never
+removed. No other table gains entries, so the coverage of every earlier KPI is unchanged.
 """
 
 import hashlib
@@ -64,6 +69,8 @@ APPROVED_EMPTY_TREATMENT = {                           # catalogue §3
     "vendor": "no effect on totals",
 }
 _DUPLICATE_EVIDENCE = re.compile(r"identical to source_row (\d+)")
+FLAG_ONLY = "CLN_FLAG_ONLY"                            # flagged for review, value kept in totals (cleaning rule)
+SPEND_TABLES = {"expenses": "expense_date", "marketing": "spend_date"}   # CP 3.2b coverage additions (Q-8)
 
 
 class AnalyticsInputError(ValueError):
@@ -477,6 +484,13 @@ def scope_coverage(ds: AnalyticsDataset, tables: tuple, period, filters: dict, t
             removed[name] = {"in_scope": int(in_scope.sum()), "not_placed_window_wide": int(not_placed.sum())}
         else:
             removed[name] = {"in_scope": 0, "not_placed_window_wide": 0}
+    if "expenses" in tables:
+        rows = spend_rows_in_scope(ds, "expenses", period, filters)
+        mask = rows[L.DQ_FLAGS].fillna("").astype(str).str.split(";").apply(lambda t: FLAG_ONLY in t)
+        flagged = rows[mask.to_numpy(dtype=bool)]
+        if len(flagged):
+            notes.append(f"includes {len(flagged):,} flagged expense records (kept in totals): "
+                         f"₹{_money(flagged['amount']):,.2f}")
     coverage = {"quarantined_excluded": quarantined, "undated_quarantined": ambiguous,
                 "removed_exact_duplicates": removed, "approved_empty_values": _approved_empty(ds, tables, period, filters, timing),
                 "flags_in_scope": _flags(ds, tables, period, filters, timing), "notes": notes}
@@ -501,6 +515,15 @@ def returns_in_scope(ds: AnalyticsDataset, period, filters: dict, timing: str = 
     return a[_in_period(dates, period) & match]
 
 
+def spend_rows_in_scope(ds, name: str, period, filters: dict) -> pd.DataFrame:
+    """Expense or marketing rows dated in the period; marketing rows also by the marketing_channel filter."""
+    frame = ds.table(name)
+    rows = frame[_in_period(pd.to_datetime(frame[SPEND_TABLES[name]]), period)]
+    if name == "marketing" and "marketing_channel" in filters:
+        rows = rows[rows["channel"] == filters["marketing_channel"]]
+    return rows
+
+
 def _approved_empty(ds, tables, period, filters, timing) -> dict:
     out = {}
     contract = get_contract(ds.business_id)
@@ -514,6 +537,9 @@ def _approved_empty(ds, tables, period, filters, timing) -> dict:
         elif table == "products" and "sales" in tables:
             out[f"products.{column}"] = {"sales_lines_in_scope": int((sales[column] == UNKNOWN).sum()),
                                          "treatment": treatment}
+        elif table in SPEND_TABLES and table in tables:
+            rows = spend_rows_in_scope(ds, table, period, filters)
+            out[f"{table}.{column}"] = {"records_in_scope": int(rows[column].isna().sum()), "treatment": treatment}
     return out
 
 
@@ -524,6 +550,9 @@ def _flags(ds, tables, period, filters, timing) -> dict:
         frames["sales"] = sales_in_scope(ds, period, filters)
     if "returns" in tables:
         frames["returns"] = returns_in_scope(ds, period, filters, timing)
+    for name in SPEND_TABLES:
+        if name in tables:
+            frames[name] = spend_rows_in_scope(ds, name, period, filters)
     for name, frame in frames.items():
         counts = Counter()
         for text in frame[L.DQ_FLAGS].dropna():

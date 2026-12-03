@@ -3,6 +3,9 @@
 **Status: APPROVED (3 December 2026). This is the binding Stage 3 specification**, together with `stage-3-roadmap.md`.
 Changes need explicit approval.
 
+**Changes after approval are recorded in §15 (change log)** and are not made by editing the sections above. Where §15
+removes a KPI or amends a tool, §15 takes precedence over the original row, which stays for the record.
+
 **How it is used:** this is the single specification for `analytics/catalogue.py`, the KPI functions, the tools and
 the tests.
 
@@ -283,3 +286,31 @@ you, then fixed as slow-test expectations), for example:
 - stockout product-days: 280 of 73,305;
 - customers with no order since 30 April: 2,101;
 - customers who never ordered in the window: 1,261.
+
+---
+
+## 15. Change log
+
+Approved changes to this catalogue, in order. The definitions above are left as approved; each entry says what changes
+and why. Implementations, tools and tests follow this section.
+
+**Revision of 3 December 2026 (approved; roadmap R-19)**
+
+| # | Change | KPI | Reason |
+|---|---|---|---|
+| C-1 | **Removed** | `top_decile_share` (§9) | Little value for the agent or the dashboard; `revenue_per_customer` and the customer statuses answer the business questions |
+| C-2 | **Removed** | `cpm` (§10) | Impressions-based cost adds little to CTR and CPC for four channels; not used by the agent or dashboard |
+| C-3 | **Removed** | `sell_through` (§7) | Overlaps with days of cover and stockouts, which are the operational signals; its opening-stock denominator depends on the period start chosen |
+| C-4 | **Removed** | `inventory_turnover` (§7) | Rests on the "current unit cost applies all period" assumption twice (COGS and inventory value), so it is the least trustworthy inventory figure |
+| C-5 | **Removed** | `cohort_revenue_per_acquired` (§10) | Redundant: `cohort_revenue_30d` and the cohort size are both reported, so the ratio is visible without a separate KPI |
+| C-6 | **Removed** | `attributed_return_on_spend` (§10) | A revenue-over-spend ratio reads as ROAS even with a label. There is no campaign-to-sale or click-to-sale link, so it is removed to avoid implying one. `attributed_cac` and `cohort_revenue_30d` stay, with the acquisition-channel attribution label (D-3, R-7) |
+| C-7 | **Amended tool** | `marketing_efficiency` (§12) | Returns CTR, CPC, attributed CAC and 30-day cohort revenue per channel, with labels. It no longer returns CPM or a return on spend (C-2, C-6) |
+| C-8 | **Clarified** | every `as_of` KPI and tool | The default `as_of` is the dataset as-of date, 2026-06-30, the end of the business window (roadmap R-18). It is a property of the dataset, not the current date |
+| C-9 | **Clarified dimensions** | `stockout_days`, `stockout_rate`, `below_reorder`, `days_of_cover`, `shortage_list`, `inventory_value` (§7) | All six inventory KPIs accept the dimensions **category** and **product** (filter keys `category`, `product_id`). §7 lists them only for `stockout_days`; the others had no dimensions listed, while the §12 tool `inventory_status(as_of, filters={})` takes filters. Approved for CP 3.2a (Q-1) |
+| C-10 | **Clarified scope** | `days_of_cover` (§7) | For one product (a `product_id` filter), the value is that product's cover, exactly the formula above. For any wider scope (the whole business or a category), it is the **aggregate cover**: total closing_stock(as_of) of the products in scope ÷ (total units_sold of those products over the 28 days ending on as_of ÷ 28). It is not an average of the products' individual covers, and the result says which of the two it is. `shortage_list` always uses each product's individual cover. Approved for CP 3.2a (Q-2) |
+| C-11 | **Clarified dimensions** | `spend`, `impressions`, `clicks`, `ctr`, `cpc`, `attributed_new_customers`, `attributed_cac`, `cohort_revenue_30d` (§10) | All eight marketing KPIs accept one dimension, the **marketing channel** (filter key `marketing_channel`), restricted to the four paid channels: paid_social, search_ads, email, influencer. §10 lists it only for `spend`, `impressions` and `clicks`. For the attributed KPIs the channel is mapped to its acquisition channel through D-3. Unfiltered `attributed_cac` is **blended across the paid channels**: total paid spend ÷ total attributed new customers, never an average of the per-channel CACs. The organic acquisition channels (store_walk_in, referral) cannot be selected with this filter; unfiltered `attributed_new_customers` and `cohort_revenue_30d` report them separately, and they have no CAC. Approved for CP 3.2b (Q-1, Q-2, Q-3) |
+| C-12 | **Clarified dimensions** | `cogs`, `gross_profit`, `gross_margin`, `restocked_cost`, `realised_gross_profit`, `realised_gross_margin` (§6) | These six sales-side KPIs accept the dimensions **category** and **product** (filter keys `category`, `product_id`); their revenue, refunds, units and restocked returns follow the original sale's product. `opex`, `marketing_spend` and `operating_profit` accept **no** dimensions: there is no approved rule for allocating these costs to categories or products. §6 lists no dimensions. Approved for CP 3.2b (Q-4) |
+| C-13 | **Clarified undefined case** | `expense_to_revenue` (§11) | Undefined, with reason `net_realised_revenue_not_positive`, when net_realised_revenue is zero or negative: the same rule §6 gives `realised_gross_margin`. §11 does not state the case. Approved for CP 3.2b (Q-7) |
+
+**Pending, not part of this revision:** the negative-growth-base extension (P-9, `base_negative`) proposed in CP 3.1
+is kept in a separate document diff until it is approved. When approved it will be added here as the next entry.
