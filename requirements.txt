@@ -11,3 +11,10 @@ pytest>=8.0
 langgraph==1.2.24
 langchain-core==1.8.4
 langchain-groq==1.2.1
+
+# S1 backend (exact versions installed on Windows / Python 3.11; starlette and pydantic come with fastapi)
+fastapi==0.165.1
+uvicorn==0.55.0
+sqlalchemy==2.1.9
+psycopg[binary]==3.3.9
+httpx==0.29.0

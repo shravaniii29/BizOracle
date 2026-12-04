@@ -68,3 +68,6 @@ data/ground_truth/
 
 # Claude-generated temporary outputs, backups and logs
 Claude outputs/
+
+# Backend development fallback database (SQLite, when DATABASE_URL is not set)
+data/app/

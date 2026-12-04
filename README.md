@@ -121,7 +121,7 @@ Follows [`docs/stage-3-roadmap.md`](docs/stage-3-roadmap.md):
 
 ### Later (order to be decided)
 
-- Serving stage: PostgreSQL, SQLAlchemy and FastAPI
+- Serving stage (S1): FastAPI backend with PostgreSQL and SQLAlchemy, see [`docs/backend-api.md`](docs/backend-api.md)
 - React frontend
 - Remaining four businesses and UCI Online Retail II
 - Final evaluation, results and report
@@ -142,6 +142,17 @@ Once the initial tests have been created, run the test suite with:
 ```bash
 pytest
 ```
+
+### Backend API
+
+Install PostgreSQL 17 and set `DATABASE_URL` in `.env` (step-by-step instructions in
+[`docs/backend-api.md`](docs/backend-api.md)), then start the API from the project folder:
+
+```bash
+python -m uvicorn backend.app.main:create_app --factory --reload --port 8000
+```
+
+Health check: http://localhost:8000/api/health. Interactive API documentation: http://localhost:8000/docs.
 
 Frontend setup instructions will be added during the frontend phase.
 
