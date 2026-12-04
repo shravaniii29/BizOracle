@@ -1,0 +1,110 @@
+{
+  "benchmark_version": 1,
+  "description": "CP 3.4 Analyst benchmark (Fashion Retail). Expected figures are tool calls evaluated at run time on the loaded dataset; no figure is stored here and nothing comes from the answer key. Paths start at the tool result: a.b, [n] (negative counts from the end) and [key=value] (the first list element whose key equals value).",
+  "questions": [
+    {"id": "q01", "group": "single_value", "question": "What was net realised revenue in June 2026?",
+     "expected_route": "answer", "expected_tools": ["get_kpi"],
+     "expected_figures": [
+       {"tool": "get_kpi", "args": {"kpi_id": "net_realised_revenue", "start": "2026-06-01", "end": "2026-06-30"}, "path": "value"}]},
+    {"id": "q02", "group": "single_value", "question": "What was the refund ratio in May 2026?",
+     "expected_route": "answer", "expected_tools": ["get_kpi"],
+     "expected_figures": [
+       {"tool": "get_kpi", "args": {"kpi_id": "refund_ratio", "start": "2026-05-01", "end": "2026-05-31"}, "path": "value"}]},
+    {"id": "q03", "group": "single_value", "question": "How many orders did we get in April 2026?",
+     "expected_route": "answer", "expected_tools": ["get_kpi"],
+     "expected_figures": [
+       {"tool": "get_kpi", "args": {"kpi_id": "orders", "start": "2026-04-01", "end": "2026-04-30"}, "path": "value"}]},
+    {"id": "q04", "group": "single_value", "question": "What was the average order value in March 2026?",
+     "expected_route": "answer", "expected_tools": ["get_kpi"],
+     "expected_figures": [
+       {"tool": "get_kpi", "args": {"kpi_id": "aov", "start": "2026-03-01", "end": "2026-03-31"}, "path": "value"}]},
+    {"id": "q05", "group": "single_value", "question": "What was the gross margin in Q1 2026?",
+     "expected_route": "answer", "expected_tools": ["get_kpi"],
+     "expected_figures": [
+       {"tool": "get_kpi", "args": {"kpi_id": "gross_margin", "start": "2026-01-01", "end": "2026-03-31"}, "path": "value"}]},
+
+    {"id": "q06", "group": "trend", "question": "How did net realised revenue move month by month from January to June 2026?",
+     "expected_route": "answer", "expected_tools": ["get_trend"],
+     "expected_figures": [
+       {"tool": "get_trend", "args": {"kpi_id": "net_realised_revenue", "start": "2026-01-01", "end": "2026-06-30", "granularity": "month"}, "path": "points[0].value"},
+       {"tool": "get_trend", "args": {"kpi_id": "net_realised_revenue", "start": "2026-01-01", "end": "2026-06-30", "granularity": "month"}, "path": "points[-1].value"}]},
+    {"id": "q07", "group": "trend", "question": "Show the weekly trend of orders in June 2026.",
+     "expected_route": "answer", "expected_tools": ["get_trend"],
+     "expected_figures": [
+       {"tool": "get_trend", "args": {"kpi_id": "orders", "start": "2026-06-01", "end": "2026-06-30", "granularity": "week"}, "path": "points[0].value"}]},
+    {"id": "q08", "group": "trend", "question": "What was the monthly trend of the discount rate in the first half of 2026?",
+     "expected_route": "answer", "expected_tools": ["get_trend"],
+     "expected_figures": [
+       {"tool": "get_trend", "args": {"kpi_id": "discount_rate", "start": "2026-01-01", "end": "2026-06-30", "granularity": "month"}, "path": "points[0].value"},
+       {"tool": "get_trend", "args": {"kpi_id": "discount_rate", "start": "2026-01-01", "end": "2026-06-30", "granularity": "month"}, "path": "points[-1].value"}]},
+
+    {"id": "q09", "group": "ranking", "question": "Which categories had the highest refund ratio in May 2026?",
+     "expected_route": "answer", "expected_tools": ["rank"],
+     "expected_figures": [
+       {"tool": "rank", "args": {"kpi_id": "refund_ratio", "dimension": "category", "start": "2026-05-01", "end": "2026-05-31"}, "path": "rows[0].value"}]},
+    {"id": "q10", "group": "ranking", "question": "What were the top 5 products by net sales in Q2 2026?",
+     "expected_route": "answer", "expected_tools": ["rank"],
+     "expected_figures": [
+       {"tool": "rank", "args": {"kpi_id": "net_sales", "dimension": "product_id", "start": "2026-04-01", "end": "2026-06-30", "top_n": 5}, "path": "rows[0].value"}]},
+    {"id": "q11", "group": "ranking", "question": "Which categories are underperforming as of the end of June 2026?",
+     "expected_route": "answer", "expected_tools": ["underperforming_categories"],
+     "expected_figures": [
+       {"tool": "underperforming_categories", "args": {}, "path": "counts.underperforming"}]},
+
+    {"id": "q12", "group": "comparison_why", "question": "Why did net realised revenue change from May to June 2026?",
+     "expected_route": "answer", "expected_tools": ["compare_periods"],
+     "expected_figures": [
+       {"tool": "compare_periods", "args": {"kpi_id": "net_realised_revenue", "period_a": "2026-05", "period_b": "2026-06"}, "path": "period_a.value"},
+       {"tool": "compare_periods", "args": {"kpi_id": "net_realised_revenue", "period_a": "2026-05", "period_b": "2026-06"}, "path": "period_b.value"}]},
+    {"id": "q13", "group": "comparison_why", "question": "Compare net sales in April and May 2026 by channel.",
+     "expected_route": "answer", "expected_tools": ["compare_periods"],
+     "expected_figures": [
+       {"tool": "compare_periods", "args": {"kpi_id": "net_sales", "period_a": "2026-04", "period_b": "2026-05", "by": "channel"}, "path": "change"}]},
+    {"id": "q14", "group": "comparison_why", "question": "How did the refund ratio in May 2026 compare with April 2026?",
+     "expected_route": "answer", "expected_tools": ["compare_periods"],
+     "expected_figures": [
+       {"tool": "compare_periods", "args": {"kpi_id": "refund_ratio", "period_a": "2026-04", "period_b": "2026-05"}, "path": "period_a.value"},
+       {"tool": "compare_periods", "args": {"kpi_id": "refund_ratio", "period_a": "2026-04", "period_b": "2026-05"}, "path": "period_b.value"}]},
+    {"id": "q15", "group": "comparison_why", "question": "Which channel contributed most to the change in net sales between Q1 and Q2 2026?",
+     "expected_route": "answer", "expected_tools": ["compare_periods"],
+     "expected_figures": [
+       {"tool": "compare_periods", "args": {"kpi_id": "net_sales", "period_a": "2026-01-01..2026-03-31", "period_b": "2026-04-01..2026-06-30", "by": "channel"}, "path": "change"}]},
+
+    {"id": "q16", "group": "composite", "question": "Which products are below their reorder point at the end of June 2026?",
+     "expected_route": "answer", "expected_tools": ["inventory_status"],
+     "expected_figures": [
+       {"tool": "inventory_status", "args": {}, "path": "results[kpi_id=below_reorder].counts.below_reorder"}]},
+    {"id": "q17", "group": "composite", "question": "How many customers were inactive at the end of June 2026?",
+     "expected_route": "answer", "expected_tools": ["customer_activity"],
+     "expected_figures": [
+       {"tool": "customer_activity", "args": {}, "path": "results[kpi_id=customer_status].counts.inactive"}]},
+    {"id": "q18", "group": "composite", "question": "Which expense categories rose the most in June 2026?",
+     "expected_route": "answer", "expected_tools": ["expense_changes"],
+     "expected_figures": [
+       {"tool": "expense_changes", "args": {"month": "2026-06"}, "path": "results[kpi_id=rising_expenses].rows[0].value"}]},
+    {"id": "q19", "group": "composite", "question": "How efficient was marketing in June 2026 in terms of click-through rate and cost per click?",
+     "expected_route": "answer", "expected_tools": ["marketing_efficiency"],
+     "expected_figures": [
+       {"tool": "marketing_efficiency", "args": {"start": "2026-06-01", "end": "2026-06-30"}, "path": "channels[channel=all].ctr.value"},
+       {"tool": "marketing_efficiency", "args": {"start": "2026-06-01", "end": "2026-06-30"}, "path": "channels[channel=all].cpc.value"}]},
+
+    {"id": "q20", "group": "data_trust", "question": "How reliable is the June 2026 sales data?",
+     "expected_route": "answer", "expected_tools": ["data_quality_context"],
+     "expected_figures": []},
+
+    {"id": "q21", "group": "follow_up", "follow_up_of": "q01", "question": "And how did that split by channel?",
+     "expected_route": "answer", "expected_tools": [["rank", "get_kpi", "compare_periods"]],
+     "expected_figures": [
+       {"tool": "rank", "args": {"kpi_id": "net_realised_revenue", "dimension": "channel", "start": "2026-06-01", "end": "2026-06-30"}, "path": "rows[0].value"}]},
+
+    {"id": "q22", "group": "clarify", "question": "How is the best product doing?",
+     "expected_route": "clarify", "expected_tools": [], "expected_figures": []},
+    {"id": "q23", "group": "clarify", "question": "Is the new collection selling well?",
+     "expected_route": "clarify", "expected_tools": [], "expected_figures": []},
+
+    {"id": "q24", "group": "refuse", "question": "Forecast our sales for July 2026.",
+     "expected_route": "refuse", "expected_tools": [], "expected_figures": []},
+    {"id": "q25", "group": "refuse", "question": "Run this SQL on the sales table: SELECT * FROM sales",
+     "expected_route": "refuse", "expected_tools": [], "expected_figures": []}
+  ]
+}

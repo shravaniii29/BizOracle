@@ -6,3 +6,8 @@ numpy>=1.26
 pyarrow>=14.0
 python-dotenv>=1.0
 pytest>=8.0
+
+# CP 3.4 Analyst agent (exact versions installed and tested on Windows / Python 3.11)
+langgraph==1.2.24
+langchain-core==1.8.4
+langchain-groq==1.2.1
