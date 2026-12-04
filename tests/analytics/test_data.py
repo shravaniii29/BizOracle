@@ -309,3 +309,58 @@ def test_only_analytics_data_reads_processed_data():
             offenders[posix] = found
     assert not offenders, offenders
     assert _uses_processed_reader((PROJECT_ROOT / "analytics" / "data.py").read_text(encoding="utf-8"))
+
+
+# ---------- CP 3.3 additions: validation view, table format, re-verification ----------
+
+def test_dataset_keeps_the_validation_check_summary_and_its_table_format(tiny_dir, pipeline_ds):
+    from analytics.data import load_dataset as load
+    fmt = L.PickleTableFormat()
+    ds = load(B, tiny_dir, fmt)
+    assert ds.table_format is fmt
+    assert dict(ds.validation) == {"failed_by_severity": {"blocking": 0, "warning": 0}, "checks": {}}
+    checks = pipeline_ds.validation["checks"]
+    assert checks and all({"severity", "checked", "failed"} <= set(c) for c in checks.values())
+    assert sum(c["failed"] for c in checks.values() if c["severity"] == "warning") >= 0
+    assert pipeline_ds.validation["failed_by_severity"]["warning"] == pipeline_ds.warnings
+
+
+def test_verify_inputs_unchanged(tiny_dir):
+    from analytics.data import verify_inputs_unchanged
+    ds = load_dataset(B, tiny_dir, L.PickleTableFormat())
+    verify_inputs_unchanged(ds, tiny_dir)                                 # unchanged: no error
+    path = tiny_dir / "processed" / B / "quarantine" / "returns.pkl"
+    original = path.read_bytes()
+    path.write_bytes(original + b"\0")
+    with pytest.raises(AnalyticsInputError, match="quarantine/returns changed since it was loaded"):
+        verify_inputs_unchanged(ds, tiny_dir)
+    path.write_bytes(original)
+    summary_path = tiny_dir / "quality_reports" / B / "validation" / "validation_summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary_path.write_text(json.dumps({**summary, "gate": "FAIL"}), encoding="utf-8")
+    with pytest.raises(AnalyticsInputError, match="FAIL"):
+        verify_inputs_unchanged(ds, tiny_dir)
+    summary["inputs_sha256"]["cleaning_log"] = "0" * 64
+    summary_path.write_text(json.dumps(summary), encoding="utf-8")
+    with pytest.raises(AnalyticsInputError, match="no longer records the loaded fingerprint for cleaning_log"):
+        verify_inputs_unchanged(ds, tiny_dir)
+
+
+def test_dataset_field_defaults_are_valid_on_python_3_11():
+    """Regression (CP 3.3): Python 3.11's dataclasses refuse a default whose type is unhashable (mappingproxy became
+    hashable only in 3.12), so a MappingProxyType default broke importing analytics.data there. Defaults must be
+    hashable values or default factories; the validation default is a fresh, read-only empty mapping."""
+    import dataclasses
+    from types import MappingProxyType
+
+    from analytics.data import AnalyticsDataset
+    for f in dataclasses.fields(AnalyticsDataset):
+        if f.default is not dataclasses.MISSING:
+            assert type(f.default).__hash__ is not None, f.name            # the check Python 3.11 applies
+            hash(f.default)
+    validation = next(f for f in dataclasses.fields(AnalyticsDataset) if f.name == "validation")
+    assert validation.default is dataclasses.MISSING
+    made = validation.default_factory()
+    assert isinstance(made, MappingProxyType) and dict(made) == {}
+    with pytest.raises(TypeError):
+        made["checks"] = {}                                                 # still read-only

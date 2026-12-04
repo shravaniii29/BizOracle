@@ -122,6 +122,40 @@ def tiny_tables() -> dict:
     }
 
 
+def rich_tables() -> dict:
+    """tiny_tables plus April sales and a return, a few days of inventory (with stockouts), marketing spend and
+    expenses: small, but every additive KPI has non-zero values in March and April (CP 3.3 performance revision:
+    used instead of the generated dataset where a test checks a rule, not realism)."""
+    tables = tiny_tables()
+    tables["sales"] += [
+        sale("S0000006", "O0000005", "2026-04-03", "P0001", 1, 1000.0, 100.0, "online", "card"),
+        sale("S0000007", "O0000006", "2026-04-08", "P0003", 2, 2000.0, 0.0, "store", "cash"),
+        sale("S0000008", "O0000006", "2026-04-08", "P0002", 3, 500.0, 0.0, "store", "cash"),
+    ]
+    tables["returns"] += [ret("R000004", "S0000007", "2026-04-20", 1, 2000.0, "defective")]
+    inventory = []
+    for day, stock in (("2026-03-10", (8, 0, 5)), ("2026-03-20", (0, 2, 4)), ("2026-04-03", (6, 0, 0)),
+                       ("2026-04-08", (5, 1, 0))):
+        for pid, closing in zip(("P0001", "P0002", "P0003"), stock):
+            inventory.append({"snapshot_date": day, "product_id": pid, "opening_stock": closing + 1,
+                              "units_received": 0, "units_returned": 0, "units_sold": 1, "closing_stock": closing,
+                              "reorder_point": 3, "is_stockout": closing == 0})
+    tables["inventory"] = inventory
+    tables["marketing"] = [
+        {"spend_id": f"M{i:04d}", "spend_date": day, "channel": channel, "campaign": f"{channel}_spring",
+         "spend": spend, "impressions": impressions, "clicks": clicks}
+        for i, (day, channel, spend, impressions, clicks) in enumerate((
+            ("2026-03-02", "email", 100.0, 1000, 10), ("2026-03-03", "paid_social", 300.0, 3000, 60),
+            ("2026-04-02", "email", 150.0, 1200, 12), ("2026-04-05", "search_ads", 250.0, 2500, 40)), start=1)]
+    tables["expenses"] = [
+        {"expense_id": f"E{i:05d}", "expense_date": day, "category": category, "vendor": "Vendor", "amount": amount,
+         "description": category}
+        for i, (day, category, amount) in enumerate((
+            ("2026-03-01", "rent", 30000.0), ("2026-03-15", "utilities", 2500.0), ("2026-04-01", "rent", 30000.0),
+            ("2026-04-18", "software", 1200.0)), start=1)]
+    return tables
+
+
 @pytest.fixture
 def tiny_dir(tmp_path):
     return write_dataset(tmp_path / "data", tiny_tables())

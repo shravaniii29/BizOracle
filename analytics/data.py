@@ -28,6 +28,12 @@ Expenses and marketing (CP 3.2b, Q-8): when a KPI lists these tables among its c
 their flags and approved empty values (empty vendor) for the rows in scope, by expense_date / spend_date (and the
 marketing_channel filter for marketing). Flagged expense records stay in every total and are reported, never
 removed. No other table gains entries, so the coverage of every earlier KPI is unchanged.
+
+CP 3.3 additions (additive): the dataset keeps the validation check summary it already read (``validation``: failed
+counts by severity and the per-check results, for the data_quality_context tool) and the table format it was loaded
+with (``table_format``, so persisted marts are written in the same format without naming a format class).
+``verify_inputs_unchanged`` re-checks, just before outputs are published, that the validation summary still
+accepts the data and that every input still has the fingerprint recorded at load.
 """
 
 import hashlib
@@ -35,7 +41,7 @@ import json
 import math
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from types import MappingProxyType
 
@@ -93,6 +99,8 @@ class AnalyticsDataset:
     vocabularies: MappingProxyType      # canonical values per filter key (contract vocabularies, product ids)
     subcategories_by_category: MappingProxyType
     fingerprint: dict
+    validation: MappingProxyType = field(default_factory=lambda: MappingProxyType({}))  # CP 3.3: check summary
+    table_format: object = None                          # CP 3.3: the format the tables were read with
 
     @property
     def business_id(self) -> str:
@@ -206,7 +214,38 @@ def load_dataset(business_id: str, data_dir: Path = DATA_DIR, table_format=None)
         warnings=int(summary.get("failed_by_severity", {}).get(V.WARNING, 0)),
         tables=MappingProxyType(processed), sale_attributes=sale_attributes, return_attributes=return_attributes,
         quarantine=MappingProxyType(quarantine), removed=removed, vocabularies=MappingProxyType(vocabularies),
-        subcategories_by_category=MappingProxyType(subcategories), fingerprint=fingerprint)
+        subcategories_by_category=MappingProxyType(subcategories), fingerprint=fingerprint,
+        validation=_validation_view(summary), table_format=table_format)
+
+
+def _validation_view(summary: dict) -> MappingProxyType:
+    """The parts of the validation summary the tools report: failed counts by severity and per-check results."""
+    checks = summary.get("checks") if isinstance(summary.get("checks"), dict) else {}
+    view = {"failed_by_severity": dict(summary.get("failed_by_severity") or {}),
+            "checks": {name: {key: checks[name].get(key) for key in ("severity", "description", "checked", "failed",
+                                                                     "not_checkable") if key in checks[name]}
+                       for name in sorted(checks) if isinstance(checks[name], dict)}}
+    return MappingProxyType(view)
+
+
+def verify_inputs_unchanged(ds: AnalyticsDataset, data_dir: Path = DATA_DIR) -> None:
+    """Refuse (AnalyticsInputError) unless the validation summary still accepts the data and every input file
+    still has the SHA-256 recorded when ``ds`` was loaded. Used just before publishing persisted outputs."""
+    data_dir = Path(data_dir)
+    contract = get_contract(ds.business_id)
+    summary, problems = _check_summary(ds.business_id, contract, data_dir)
+    recorded = summary.get("inputs_sha256", {}) if isinstance(summary.get("inputs_sha256"), dict) else {}
+    expected = ds.fingerprint["inputs_sha256"]
+    suffix = (ds.table_format or L.ParquetTableFormat()).suffix
+    for key, path in _input_paths(contract, data_dir, suffix).items():
+        if not path.is_file():
+            problems.append(f"missing input {key}: {path}")
+        elif file_sha256(path) != expected.get(key):
+            problems.append(f"{key} changed since it was loaded")
+        elif recorded.get(key) != expected.get(key):
+            problems.append(f"the validation summary no longer records the loaded fingerprint for {key}")
+    if problems:
+        raise AnalyticsInputError("Analytics refused: inputs changed: " + "; ".join(problems))
 
 
 def _read_quarantine(path: Path, table_format, table) -> pd.DataFrame:

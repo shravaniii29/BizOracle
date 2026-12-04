@@ -4,7 +4,8 @@
 Changes need explicit approval.
 
 **Changes after approval are recorded in §15 (change log)** and are not made by editing the sections above. Where §15
-removes a KPI or amends a tool, §15 takes precedence over the original row, which stays for the record.
+removes a KPI or amends a tool, §15 takes precedence over the original row, which stays for the record. The one
+exception is an entry that says a section was updated in place (C-14, C-15); that entry records the previous text.
 
 **How it is used:** this is the single specification for `analytics/catalogue.py`, the KPI functions, the tools and
 the tests.
@@ -229,21 +230,29 @@ click-to-sale linkage)"**.
 
 ## 12. Tool contract (CP 3.3)
 
+> **Amended by §15.** `marketing_efficiency` returns CTR, CPC, attributed CAC and 30-day cohort revenue per channel,
+> with no CPM and no return on spend (C-7). `as_of` defaults to 2026-06-30 (C-8). The tool signatures, shared
+> validation and grounding rules below were updated in place (C-14, C-15). Where this section and §15 differ, §15
+> applies.
+
 All tools are read-only, take only parameters that pass validation, and return the result objects in §2 as JSON.
 Shared validation:
-- `kpi_id` and `dimension` must be in the catalogue.
+- `kpi_id` must be in the catalogue; `dimension` must be one that the KPI accepts.
 - Dates must be inside the window, with start ≤ end.
 - `granularity` is one of day, week or month.
 - `top_n` is between 1 and 50.
-- Filter values must exist in the contract vocabularies or the processed keys.
+- Filter keys must be ones the KPI accepts, and filter values must exist in the contract vocabularies or the processed
+  keys.
+- `params` may contain only parameters the KPI defines (§2–§11), with values that pass its validation. Unknown
+  parameters are refused; omitted ones take the catalogue default.
 
 | Tool | Parameters | Returns |
 |---|---|---|
-| `list_kpis()` | — | Catalogue entries (id, name, formula, unit, dimensions, required parameters) |
-| `get_kpi(kpi_id, start, end, filters={})` | | KPIResult |
-| `get_trend(kpi_id, start, end, granularity, filters={})` | | SeriesResult, with partial periods flagged |
-| `rank(kpi_id, dimension, start, end, top_n=10, order="desc", filters={})` | | RankingResult |
-| `compare_periods(kpi_id, period_a, period_b, by=None)` | | Change, plus contributions by `by` (contributions sum to the change) |
+| `list_kpis()` | — | Catalogue entries (id, name, formula, unit, kind, dimensions, parameters with their choices, defaults and required status, `as_of`, `month_only`, `min_history_days`) |
+| `get_kpi(kpi_id, start, end, filters={}, params={})` | | KPIResult (or the KPI's RankingResult) |
+| `get_trend(kpi_id, start, end, granularity, filters={}, params={})` | | SeriesResult, with partial periods flagged. As-of KPIs and ranking KPIs are refused |
+| `rank(kpi_id, dimension, start, end, top_n=10, order="desc", filters={}, params={})` | | RankingResult |
+| `compare_periods(kpi_id, period_a, period_b, by=None, filters={})` | | Change, plus contributions by `by`. `by` is accepted for additive KPIs only; contributions are rounded to paisa (counts exact) and a rounding line makes them sum exactly to the change |
 | `underperforming_categories()` | | §8 result |
 | `inventory_status(as_of, filters={})` | | below_reorder, shortage_list, days_of_cover |
 | `customer_activity(as_of)` | | Status counts, inactive list (capped, with total) |
@@ -253,10 +262,20 @@ Shared validation:
 | *(CP 3.8)* `get_anomalies`, `get_segments`, `get_forecast`, `get_inactivity_risk` | | Read the scored outputs only |
 
 **Grounding (`check_grounding(text, results)`).** Every numeric token in the text must match a value in a cited result.
-- A value matches **after formatting**: money to 2 decimals, or rounded to ₹ thousands, lakh or crore when the text says
-  so; rates to 1 decimal place as percentages; counts exactly.
-- Dates, period labels and `top_n` ordinals are exempt.
-- The check returns the unmatched tokens. An answer with any unmatched token is not grounded.
+The results passed to the check are the cited results; a result ID in the text that is not among them makes the answer
+not grounded.
+- A value matches **after formatting**: money to 2 decimals (with or without a ₹ sign), or rounded to ₹ thousands,
+  lakh or crore when the text says so; rates to 1 decimal place as percentages; counts exactly; ratios to 2 decimals;
+  days as an integer when the value is a whole number of days, otherwise to 1 decimal. No other rounding is accepted:
+  for example, money rounded to whole rupees does not match.
+- Dates, period labels, `top_n` ordinals, list markers, result IDs, entity IDs and bare years inside the dataset window
+  are exempt.
+- The check returns the unmatched tokens and, for each matched token, the result ID and field it matched. An answer
+  with any unmatched token is not grounded.
+- **Scope of the check.** It verifies only that each number is supported by a value in the supplied results. It does
+  not establish that the sentence is semantically correct, or that a cited result is relevant to the claim it
+  supports. Choosing the right results is enforced separately (CP 3.4), using the result IDs and match details the
+  check returns.
 
 ---
 
@@ -311,6 +330,13 @@ and why. Implementations, tools and tests follow this section.
 | C-11 | **Clarified dimensions** | `spend`, `impressions`, `clicks`, `ctr`, `cpc`, `attributed_new_customers`, `attributed_cac`, `cohort_revenue_30d` (§10) | All eight marketing KPIs accept one dimension, the **marketing channel** (filter key `marketing_channel`), restricted to the four paid channels: paid_social, search_ads, email, influencer. §10 lists it only for `spend`, `impressions` and `clicks`. For the attributed KPIs the channel is mapped to its acquisition channel through D-3. Unfiltered `attributed_cac` is **blended across the paid channels**: total paid spend ÷ total attributed new customers, never an average of the per-channel CACs. The organic acquisition channels (store_walk_in, referral) cannot be selected with this filter; unfiltered `attributed_new_customers` and `cohort_revenue_30d` report them separately, and they have no CAC. Approved for CP 3.2b (Q-1, Q-2, Q-3) |
 | C-12 | **Clarified dimensions** | `cogs`, `gross_profit`, `gross_margin`, `restocked_cost`, `realised_gross_profit`, `realised_gross_margin` (§6) | These six sales-side KPIs accept the dimensions **category** and **product** (filter keys `category`, `product_id`); their revenue, refunds, units and restocked returns follow the original sale's product. `opex`, `marketing_spend` and `operating_profit` accept **no** dimensions: there is no approved rule for allocating these costs to categories or products. §6 lists no dimensions. Approved for CP 3.2b (Q-4) |
 | C-13 | **Clarified undefined case** | `expense_to_revenue` (§11) | Undefined, with reason `net_realised_revenue_not_positive`, when net_realised_revenue is zero or negative: the same rule §6 gives `realised_gross_margin`. §11 does not state the case. Approved for CP 3.2b (Q-7) |
+
+**Revision for CP 3.3 (approved, 3 December 2026)**
+
+| # | Change | Item | Reason |
+|---|---|---|---|
+| C-14 | **Amended tools; §12 updated in place** | `list_kpis`, `get_kpi`, `get_trend`, `rank`, `compare_periods`; §12 shared validation | `list_kpis` returns, for each KPI, its kind, its parameters with their choices, defaults and required status, and its `as_of`, `month_only` and `min_history_days` settings, so a caller can build valid `params`. `get_kpi`, `get_trend` and `rank` take optional `params={}`, validated against the KPI's own parameters (T-1). `compare_periods` takes optional `filters={}` (T-2) and accepts `by` for additive KPIs only, with paisa rounding and a rounding line so contributions sum exactly to the change (T-5). `get_trend` refuses as-of KPIs (T-3) and ranking KPIs. A `dimension` must be one the KPI accepts (C-9, C-11, C-12). Previous §12 text: `list_kpis()` returned "Catalogue entries (id, name, formula, unit, dimensions, required parameters)"; `get_kpi(kpi_id, start, end, filters={})`; `get_trend(kpi_id, start, end, granularity, filters={})`; `rank(kpi_id, dimension, start, end, top_n=10, order="desc", filters={})`; `compare_periods(kpi_id, period_a, period_b, by=None)`; shared validation "`kpi_id` and `dimension` must be in the catalogue" and "Filter values must exist in the contract vocabularies or the processed keys" |
+| C-15 | **Clarified grounding; §12 updated in place** | `check_grounding` | Money without a ₹ sign matches at 2 decimals (G-1); whole-rupee rounding does not match (G-2); days match as an integer when whole, otherwise to 1 decimal, and ratios to 2 decimals (G-3); the supplied results are the citation set (G-4); bare years inside the window are exempt (G-5); the check reports the result ID and field of each match, and states that it does not establish semantic correctness or relevance. Previous §12 text: "money to 2 decimals, or rounded to ₹ thousands, lakh or crore when the text says so; rates to 1 decimal place as percentages; counts exactly"; "Dates, period labels and `top_n` ordinals are exempt"; "The check returns the unmatched tokens. An answer with any unmatched token is not grounded." |
 
 **Pending, not part of this revision:** the negative-growth-base extension (P-9, `base_negative`) proposed in CP 3.1
 is kept in a separate document diff until it is approved. When approved it will be added here as the next entry.
