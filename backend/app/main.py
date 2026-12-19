@@ -22,7 +22,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.app.config import Settings, load_settings
 from backend.app.errors import ApiError
-from backend.app.routes import analyst, dashboard, health
+from backend.app.routes import analyst, dashboard, health, ml
 from backend.app.state import AppState
 
 log = logging.getLogger("bizoracle.api")
@@ -65,7 +65,7 @@ def _install_error_handlers(app: FastAPI) -> None:
 
 
 def create_app(settings: Settings | None = None, *, dataset=None, database=None, chat_client_factory=None,
-               load_data: bool = True) -> FastAPI:
+               load_data: bool = True, ml_artifacts_dir=None) -> FastAPI:
     if settings is None:
         from dotenv import load_dotenv
 
@@ -90,11 +90,13 @@ def create_app(settings: Settings | None = None, *, dataset=None, database=None,
                   description="KPIs, dashboard views and the Analyst agent over the verified Fashion Retail data. "
                               "Every figure comes from the analytics tools.")
     app.state.bizoracle = AppState(settings, dataset=dataset, database=database,
-                                   chat_client_factory=chat_client_factory, load_data=load_data)
+                                   chat_client_factory=chat_client_factory, load_data=load_data,
+                                   ml_artifacts_dir=ml_artifacts_dir)
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins), allow_credentials=False,
                        allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type", "X-Session-Id"])
     _install_error_handlers(app)
     app.include_router(health.router, prefix="/api")
     app.include_router(dashboard.router, prefix="/api")
     app.include_router(analyst.router, prefix="/api")
+    app.include_router(ml.router, prefix="/api")
     return app

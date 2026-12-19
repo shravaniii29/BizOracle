@@ -18,3 +18,8 @@ uvicorn==0.55.0
 sqlalchemy==2.1.9
 psycopg[binary]==3.3.9
 httpx==0.29.0
+
+# ML stage (XGBoost forecasting, Isolation Forest anomalies); exact versions for Python 3.11.
+# scikit-learn brings scipy, joblib, threadpoolctl and narwhals.
+xgboost==3.2.0
+scikit-learn==1.9.1
