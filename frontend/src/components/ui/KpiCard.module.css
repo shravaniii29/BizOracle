@@ -1,0 +1,76 @@
+/* bg-surface-container-low border border-outline-variant/20 rounded-xl p-5 shadow-sm hover:border-outline-variant/40 */
+.card {
+  background: var(--surface-container-low);
+  border: 1px solid var(--line-20);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: border-color var(--duration) var(--ease);
+  min-width: 0;
+}
+.card:hover {
+  border-color: var(--line-40);
+}
+
+/* text-xs font-medium text-on-surface-variant tracking-wide uppercase mb-3 */
+.label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+/* flex items-baseline justify-between mb-4 */
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+/* text-3xl font-bold tracking-tight text-on-surface */
+.value {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+.textValue {
+  font-size: 1.375rem;
+  line-height: 2.25rem;
+  white-space: normal;
+}
+
+/* w-full h-8 */
+.spark {
+  width: 100%;
+  height: 2rem;
+}
+
+.unavailable {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--on-surface-variant);
+  min-height: 4.25rem;
+}
+
+.footnote {
+  margin-top: 0.5rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--on-surface-variant);
+}
+
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .value {
+    font-size: 1.625rem;
+  }
+}

@@ -1,0 +1,12 @@
+/* Sized by height; width follows the image's own proportions (431 × 487). */
+.logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* Dashboard sidebar */
+:global(.theme-app) .logo {
+  height: 36px;
+}

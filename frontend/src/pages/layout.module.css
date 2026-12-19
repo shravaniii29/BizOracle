@@ -1,0 +1,106 @@
+/* Grid helpers shared by the dashboard pages (same breakpoints as the Stitch dashboard). */
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kpis3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .grid12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .span4 {
+    grid-column: span 4 / span 4;
+  }
+  .span5 {
+    grid-column: span 5 / span 5;
+  }
+  .span6 {
+    grid-column: span 6 / span 6;
+  }
+  .span7 {
+    grid-column: span 7 / span 7;
+  }
+  .span8 {
+    grid-column: span 8 / span 8;
+  }
+  .span12 {
+    grid-column: span 12 / span 12;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.stat {
+  background: var(--surface-container);
+  border: 1px solid var(--line-20);
+  border-radius: var(--radius-lg);
+  padding: 0.875rem 1rem;
+  min-width: 0;
+}
+.statLabel {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.statValue {
+  margin-top: 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.subhead {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: 0.75rem;
+}
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.muted {
+  color: var(--on-surface-variant);
+}
+.spacer {
+  margin-top: 1.25rem;
+}
+
+/* Two side-by-side tables need more room than lg gives once the sidebar is shown: stack them until xl */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .stackUntilXl > * {
+    grid-column: span 12 / span 12 !important;
+  }
+}

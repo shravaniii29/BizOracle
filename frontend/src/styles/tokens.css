@@ -1,0 +1,114 @@
+/*
+ * Design tokens taken from the Stitch screens' own HTML (project "BizOracle: AI Business Intelligence").
+ * The landing page and the dashboard use slightly different surfaces in Stitch, so each keeps its own set:
+ *   .theme-landing  ←  "BizOracle — Public Landing Page (Refined)"
+ *   .theme-app      ←  "BizOracle — Business Dashboard (Refined)"
+ * Values are exact; nothing here is a substitute colour.
+ */
+
+:root {
+  /* Typography (both screens use Inter; Playfair Display only for the landing wordmark) */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-wordmark: "Playfair Display", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Spacing scale (landing config: space-xs … space-xl, gutter, margin) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --gutter: 1.5rem;
+  --margin: 2rem;
+  --margin-mobile: 1rem;
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 150ms;
+}
+
+/* ---------------- Landing page ---------------- */
+.theme-landing {
+  --near-black: #08090d;
+  --secondary-surface: #101116;
+  --card-bg: #15161d;
+  --elevated-surface: #1b1c24;
+  --border-subtle: #30313b;
+  --text-light: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --accent-primary: #a879ff;
+  --accent-primary-hover: #b88eff;
+  --accent-secondary: #c5a8ff;
+  --accent-blue: #668dff;
+  --tertiary: #e3c282;
+  --emerald-400: #34d399;
+  --teal-400: #2dd4bf;
+  --emerald-950: #022c22;
+  --amber-950: #451a03;
+  --blue-950: #172554;
+
+  /* Radii (landing config overrides Tailwind: DEFAULT .25rem, lg .375rem, xl .75rem, 2xl 1rem; 3xl default) */
+  --radius: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* Type scale (landing config fontSize) */
+  --label-sm: 600 0.75rem/1rem var(--font-sans);
+  --label-md: 500 0.875rem/1.25rem var(--font-sans);
+  --body-sm: 400 0.8125rem/1.25rem var(--font-sans);
+  --body-md: 400 0.9375rem/1.5rem var(--font-sans);
+  --body-lg: 400 1.125rem/1.75rem var(--font-sans);
+  --headline-sm: 600 1.25rem/1.75rem var(--font-sans);
+  --headline-lg: 700 2.5rem/3rem var(--font-sans);
+  --code-metric: 700 1.5rem/1.75rem var(--font-sans);
+
+  background: var(--near-black);
+  color: var(--text-light);
+}
+
+/* ---------------- Dashboard (app) ---------------- */
+.theme-app {
+  --surface: #121318;
+  --surface-container-lowest: #0d0e13;
+  --surface-container-low: #17181e;
+  --surface-container: #1e1f25;
+  --surface-container-high: #272830;
+  --surface-container-highest: #33343d;
+  --surface-bright: #22232a;
+  --outline: #8e8898;
+  --outline-variant: #3f3c47;
+  --on-surface: #e4e2ea;
+  --on-surface-variant: #9c96a6;
+  --primary: #d3bbff;
+  --primary-container: #a879ff;
+  --on-primary: #3e008b;
+  --secondary: #b4c5ff;
+  --tertiary: #e3c282;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --donut-muted: #4a4453;
+
+  /* Border opacities used in the screen (outline-variant/15 … /40) */
+  --line-15: rgba(63, 60, 71, 0.15);
+  --line-20: rgba(63, 60, 71, 0.2);
+  --line-30: rgba(63, 60, 71, 0.3);
+  --line-40: rgba(63, 60, 71, 0.4);
+
+  /* Radii (Tailwind defaults in the dashboard screen) */
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Chart series, in the order the screen uses them, then the landing accents for extra categories */
+  --series-1: #d3bbff;
+  --series-2: #b4c5ff;
+  --series-3: #e3c282;
+  --series-4: #a879ff;
+  --series-5: #668dff;
+  --series-6: #c5a8ff;
+  --series-7: #4a4453;
+
+  background: var(--surface);
+  color: var(--on-surface);
+}
