@@ -1,0 +1,25 @@
+{
+  "business_id": "fashion_retail",
+  "artifact_version": "1.0.0",
+  "created_at": "2026-12-05T17:52:40+00:00",
+  "data_fingerprint": "6878883d7ff8127f613548b1ebad38331c245a8e6e9c2ef44c46fc2a2e098e0f",
+  "window": [
+    "2026-01-01",
+    "2026-06-30"
+  ],
+  "cutoff": "2026-06-30",
+  "forecast_version": "forecast-2026-12-05-6878883d",
+  "anomaly_version": "anomaly-2026-12-05-6878883d",
+  "files": {
+    "anomalies/anomalies.json": "f5e8bd2bf4134ef0351dcc6a38fc33042f94fd083275497d7b36158f7ede9729",
+    "anomalies/business_iforest.joblib": "d4d7c6a66046a9aec1c50fb30b1f5e91820b5fe6dfa52c526361f242be0c3000",
+    "anomalies/category_iforest.joblib": "5de1ed7c481a3016984d69f787f46ab2f4ff8cc874b45cafd29dcc2a03a828f3",
+    "anomalies/evaluation.json": "8dfd04e8a8b39854ef8503b3d2dd29365853e9bc94130b7c55bc724a3cf2d47a",
+    "anomalies/model_card.json": "caa385a0e3afda7a6847933c6a75bd9114d5bc984a38b5e958edfaed87da7173",
+    "anomalies/product_iforest.joblib": "a05a358765ef1cd1b8da3bd509baf64d04ff8673e572238182f62d7394a522c8",
+    "forecast/evaluation.json": "047e8837bc4dc6ab766c9194e8c896e040e297866f931c12d3d8f7b479bee9ca",
+    "forecast/model.json": "6b04ed296b9db4429b6dcd32a64411ec4ac9d0fbf90ba3ad3e6eaf94bdeb5b6c",
+    "forecast/model_card.json": "e888d4c51da6efa0286698f948b407ab687ba772d106c95f365a5593dc912678",
+    "forecast/output.json": "6e2dd97fdc6ae2d08008d8ac32c33d6062b361707cde46a7184c3865a898cfff"
+  }
+}

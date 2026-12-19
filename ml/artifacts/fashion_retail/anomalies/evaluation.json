@@ -1,0 +1,404 @@
+{
+  "business": {
+    "candidate_rate": 0.03,
+    "rows_scored": 153,
+    "candidates": 5,
+    "candidates_without_evidence": 0,
+    "rows_with_evidence_but_normal_score": 2,
+    "flagged": 5,
+    "by_severity": {
+      "high": 4,
+      "medium": 0,
+      "low": 1
+    },
+    "score_quantiles": {
+      "p50": 0.4158535324985983,
+      "p90": 0.5389899083898108,
+      "p95": 0.5851631435859835,
+      "p99": 0.6690952537253299,
+      "p99_5": 0.6921568211659717,
+      "max": 0.7220919937554984
+    },
+    "flag_rate": 0.032679738562091505,
+    "sensitivity": [
+      {
+        "rate": 0.015,
+        "factor": 0.5,
+        "flagged": 3,
+        "by_severity": {
+          "high": 3,
+          "medium": 0,
+          "low": 0
+        },
+        "overlap_with_chosen_rate": 0.6
+      },
+      {
+        "rate": 0.03,
+        "factor": 1.0,
+        "flagged": 5,
+        "by_severity": {
+          "high": 4,
+          "medium": 0,
+          "low": 1
+        },
+        "overlap_with_chosen_rate": 1.0
+      },
+      {
+        "rate": 0.06,
+        "factor": 2.0,
+        "flagged": 5,
+        "by_severity": {
+          "high": 4,
+          "medium": 0,
+          "low": 1
+        },
+        "overlap_with_chosen_rate": 1.0
+      },
+      {
+        "rate": 0.12,
+        "factor": 4.0,
+        "flagged": 6,
+        "by_severity": {
+          "high": 4,
+          "medium": 0,
+          "low": 2
+        },
+        "overlap_with_chosen_rate": 0.8333333333333334
+      }
+    ],
+    "stability": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "flagged_per_seed": [
+        5,
+        4,
+        5,
+        5,
+        4
+      ],
+      "mean_pairwise_jaccard": 0.8800000000000001,
+      "min_pairwise_jaccard": 0.8,
+      "flagged_by_every_seed": 4
+    },
+    "examples": [
+      {
+        "id": "bus-33c374cfc663",
+        "entity_id": "business",
+        "date": "2026-03-11",
+        "severity": "high",
+        "score": 0.7220919937554984,
+        "max_abs_z": 15.620860323534247,
+        "explanation": "Business: Logistics + packaging cost per order was ₹340, above the usual ₹87 (trailing 28-day median; robust z +15.6); Refunds as a share of net sales was 15.7%, above the usual 9.7% (trailing 28-day median; robust z +3.0)."
+      },
+      {
+        "id": "bus-78d42a4e12da",
+        "entity_id": "business",
+        "date": "2026-04-09",
+        "severity": "high",
+        "score": 0.6827036087692785,
+        "max_abs_z": 53.73686347008327,
+        "explanation": "Business: Logistics + packaging cost per order was ₹697, above the usual ₹87 (trailing 28-day median; robust z +53.7)."
+      },
+      {
+        "id": "bus-6452182e4bb4",
+        "entity_id": "business",
+        "date": "2026-04-24",
+        "severity": "high",
+        "score": 0.656533695223224,
+        "max_abs_z": 21.097273547738162,
+        "explanation": "Business: Logistics + packaging cost per order was ₹392, above the usual ₹94 (trailing 28-day median; robust z +21.1)."
+      },
+      {
+        "id": "bus-17d2b68d583b",
+        "entity_id": "business",
+        "date": "2026-05-04",
+        "severity": "low",
+        "score": 0.6412903352907565,
+        "max_abs_z": 3.2718453334766355,
+        "explanation": "Business: Logistics + packaging cost per order was ₹139, above the usual ₹90 (trailing 28-day median; robust z +3.3)."
+      },
+      {
+        "id": "bus-32b9d52b013c",
+        "entity_id": "business",
+        "date": "2026-05-23",
+        "severity": "high",
+        "score": 0.6246500133707275,
+        "max_abs_z": 7.57550270499892,
+        "explanation": "Business: Logistics + packaging cost per order was ₹224, above the usual ₹89 (trailing 28-day median; robust z +7.6)."
+      }
+    ]
+  },
+  "category": {
+    "candidate_rate": 0.02,
+    "rows_scored": 1071,
+    "candidates": 22,
+    "candidates_without_evidence": 3,
+    "rows_with_evidence_but_normal_score": 33,
+    "flagged": 19,
+    "by_severity": {
+      "high": 11,
+      "medium": 1,
+      "low": 7
+    },
+    "score_quantiles": {
+      "p50": 0.39708603240264645,
+      "p90": 0.4853586041938075,
+      "p95": 0.5300222641998521,
+      "p99": 0.5977611114125597,
+      "p99_5": 0.6232443383978501,
+      "max": 0.7265574003094388
+    },
+    "flag_rate": 0.017740429505135387,
+    "sensitivity": [
+      {
+        "rate": 0.01,
+        "factor": 0.5,
+        "flagged": 11,
+        "by_severity": {
+          "high": 8,
+          "medium": 1,
+          "low": 2
+        },
+        "overlap_with_chosen_rate": 0.5789473684210527
+      },
+      {
+        "rate": 0.02,
+        "factor": 1.0,
+        "flagged": 19,
+        "by_severity": {
+          "high": 11,
+          "medium": 1,
+          "low": 7
+        },
+        "overlap_with_chosen_rate": 1.0
+      },
+      {
+        "rate": 0.04,
+        "factor": 2.0,
+        "flagged": 29,
+        "by_severity": {
+          "high": 14,
+          "medium": 2,
+          "low": 13
+        },
+        "overlap_with_chosen_rate": 0.6551724137931034
+      },
+      {
+        "rate": 0.08,
+        "factor": 4.0,
+        "flagged": 41,
+        "by_severity": {
+          "high": 14,
+          "medium": 7,
+          "low": 20
+        },
+        "overlap_with_chosen_rate": 0.4634146341463415
+      }
+    ],
+    "stability": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "flagged_per_seed": [
+        19,
+        21,
+        19,
+        17,
+        19
+      ],
+      "mean_pairwise_jaccard": 0.8290339485076327,
+      "min_pairwise_jaccard": 0.7272727272727273,
+      "flagged_by_every_seed": 16
+    },
+    "examples": [
+      {
+        "id": "cat-e080823d9337",
+        "entity_id": "Denim",
+        "date": "2026-05-14",
+        "severity": "high",
+        "score": 0.7265574003094388,
+        "max_abs_z": 8.0,
+        "explanation": "Category Denim: Share of the category's products out of stock was 8.0%, above the usual 0.0% (trailing 28-day median; robust z +8.0); Orders was 62, below the usual 119.5 (same-weekday median of the previous 4 weeks; robust z -3.2); Net sales was ₹2.13 L, below the usual ₹4.54 L (same-weekday median of the previous 4 weeks; robust z -3.1)."
+      },
+      {
+        "id": "cat-a723c73aa8df",
+        "entity_id": "Accessories",
+        "date": "2026-06-27",
+        "severity": "low",
+        "score": 0.6818839901249895,
+        "max_abs_z": 3.333333333333333,
+        "explanation": "Category Accessories: Share of the category's products out of stock was 3.3%, above the usual 0.0% (trailing 28-day median; robust z +3.3)."
+      },
+      {
+        "id": "cat-f8541a16e4c8",
+        "entity_id": "Denim",
+        "date": "2026-05-13",
+        "severity": "high",
+        "score": 0.6813595365552843,
+        "max_abs_z": 6.0,
+        "explanation": "Category Denim: Share of the category's products out of stock was 6.0%, above the usual 0.0% (trailing 28-day median; robust z +6.0)."
+      },
+      {
+        "id": "cat-c5ab4b1550ee",
+        "entity_id": "Dresses",
+        "date": "2026-05-07",
+        "severity": "medium",
+        "score": 0.6637978879426079,
+        "max_abs_z": 4.298718504171254,
+        "explanation": "Category Dresses: Average unit price was ₹3,934, above the usual ₹3,512 (trailing 28-day median; robust z +4.3); Orders was 78, below the usual 145.5 (same-weekday median of the previous 4 weeks; robust z -3.4)."
+      },
+      {
+        "id": "cat-eeb6280b1d9a",
+        "entity_id": "Denim",
+        "date": "2026-05-15",
+        "severity": "high",
+        "score": 0.6247936767845991,
+        "max_abs_z": 6.0,
+        "explanation": "Category Denim: Share of the category's products out of stock was 6.0%, above the usual 0.0% (trailing 28-day median; robust z +6.0)."
+      }
+    ]
+  },
+  "product": {
+    "candidate_rate": 0.005,
+    "rows_scored": 61965,
+    "candidates": 310,
+    "candidates_without_evidence": 149,
+    "rows_with_evidence_but_normal_score": 670,
+    "flagged": 161,
+    "by_severity": {
+      "high": 7,
+      "medium": 28,
+      "low": 126
+    },
+    "score_quantiles": {
+      "p50": 0.38079292727320263,
+      "p90": 0.49895895555708825,
+      "p95": 0.5424291562415693,
+      "p99": 0.6136826114281794,
+      "p99_5": 0.63186003331033,
+      "max": 0.7195471273882941
+    },
+    "flag_rate": 0.002598240942467522,
+    "sensitivity": [
+      {
+        "rate": 0.0025,
+        "factor": 0.5,
+        "flagged": 84,
+        "by_severity": {
+          "high": 7,
+          "medium": 19,
+          "low": 58
+        },
+        "overlap_with_chosen_rate": 0.5217391304347826
+      },
+      {
+        "rate": 0.005,
+        "factor": 1.0,
+        "flagged": 161,
+        "by_severity": {
+          "high": 7,
+          "medium": 28,
+          "low": 126
+        },
+        "overlap_with_chosen_rate": 1.0
+      },
+      {
+        "rate": 0.01,
+        "factor": 2.0,
+        "flagged": 277,
+        "by_severity": {
+          "high": 13,
+          "medium": 44,
+          "low": 220
+        },
+        "overlap_with_chosen_rate": 0.5812274368231047
+      },
+      {
+        "rate": 0.02,
+        "factor": 4.0,
+        "flagged": 426,
+        "by_severity": {
+          "high": 23,
+          "medium": 70,
+          "low": 333
+        },
+        "overlap_with_chosen_rate": 0.3779342723004695
+      }
+    ],
+    "stability": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "flagged_per_seed": [
+        161,
+        164,
+        171,
+        182,
+        170
+      ],
+      "mean_pairwise_jaccard": 0.7192927155458929,
+      "min_pairwise_jaccard": 0.5244444444444445,
+      "flagged_by_every_seed": 113
+    },
+    "examples": [
+      {
+        "id": "pro-41c504db941c",
+        "entity_id": "P0172",
+        "date": "2026-06-22",
+        "severity": "high",
+        "score": 0.7184705253020602,
+        "max_abs_z": 6.070416835289358,
+        "explanation": "Product P0172 (Denim): Closing stock relative to the reorder point was 0.17×, below the usual 1.67× (trailing 28-day median; robust z -6.1). The product was out of stock that day, so low sales are not treated as a demand drop."
+      },
+      {
+        "id": "pro-057016822c5f",
+        "entity_id": "P0161",
+        "date": "2026-05-12",
+        "severity": "low",
+        "score": 0.7182065670295912,
+        "max_abs_z": 3.011829008167677,
+        "explanation": "Product P0161 (Denim): Restocked returns was 6, above the usual 0.7 (expected from the trailing 28-day return rate; robust z +3.0). The product was out of stock that day, so low sales are not treated as a demand drop."
+      },
+      {
+        "id": "pro-4aaf00a1e6f1",
+        "entity_id": "P0167",
+        "date": "2026-04-03",
+        "severity": "low",
+        "score": 0.7043002874776906,
+        "max_abs_z": 3.0089153242607924,
+        "explanation": "Product P0167 (Denim): Units sold was 8, above the usual 2.4 (trailing 28-day average; robust z +3.0)."
+      },
+      {
+        "id": "pro-b27b0abadeab",
+        "entity_id": "P0247",
+        "date": "2026-03-28",
+        "severity": "low",
+        "score": 0.7034908512876373,
+        "max_abs_z": 3.3724537973829762,
+        "explanation": "Product P0247 (Ethnic Wear): Closing stock relative to the reorder point was 0.25×, below the usual 1.50× (trailing 28-day median; robust z -3.4). The product was out of stock that day, so low sales are not treated as a demand drop."
+      },
+      {
+        "id": "pro-57e540a76cb4",
+        "entity_id": "P0197",
+        "date": "2026-03-07",
+        "severity": "low",
+        "score": 0.6988444559281742,
+        "max_abs_z": 3.0,
+        "explanation": "Product P0197 (Denim): Inventory units sold minus units in sales records was 3, above the usual 0 (trailing 28-day median; robust z +3.0)."
+      }
+    ]
+  }
+}

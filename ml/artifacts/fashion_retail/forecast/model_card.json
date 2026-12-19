@@ -1,0 +1,65 @@
+{
+  "model": "XGBoost regressor (native API), one global model across categories",
+  "version": "forecast-2026-12-05-6878883d",
+  "artifact_version": "1.0.0",
+  "trained_at": "2026-12-05T17:52:40+00:00",
+  "target": "net_sales",
+  "granularity": "category-day",
+  "horizon_days": 7,
+  "cutoff": "2026-06-30",
+  "forecast_dates": [
+    "2026-07-01",
+    "2026-07-07"
+  ],
+  "training_window": [
+    "2026-02-04",
+    "2026-06-30"
+  ],
+  "training_rows": 1029,
+  "features": [
+    "dow",
+    "is_weekend",
+    "dom",
+    "lag7",
+    "lag14",
+    "lag21",
+    "lag28",
+    "wk4_mean",
+    "roll7_mean",
+    "roll7_std",
+    "roll28_mean",
+    "roll28_std",
+    "price_lag7",
+    "discount_rate_lag7",
+    "cat_accessories",
+    "cat_activewear",
+    "cat_denim",
+    "cat_dresses",
+    "cat_ethnic_wear",
+    "cat_footwear",
+    "cat_tops"
+  ],
+  "params": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "min_child_weight": 1.0,
+    "lambda": 1.0,
+    "seed": 0,
+    "nthread": 1,
+    "max_depth": 4,
+    "eta": 0.05,
+    "num_boost_round": 150
+  },
+  "data_fingerprint": "6878883d7ff8127f613548b1ebad38331c245a8e6e9c2ef44c46fc2a2e098e0f",
+  "packages": {
+    "python": "3.11.0",
+    "pandas": "3.1.0",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "leakage_rule": "every feature for date d uses data from d-7 or earlier",
+  "intervals": "none: not statistically supported with 181 days of data; backtest error is reported instead"
+}

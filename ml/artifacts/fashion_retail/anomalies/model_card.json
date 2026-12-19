@@ -1,0 +1,104 @@
+{
+  "model": "Isolation Forest (scikit-learn), one per granularity",
+  "version": "anomaly-2026-12-05-6878883d",
+  "artifact_version": "1.0.0",
+  "trained_at": "2026-12-05T17:52:40+00:00",
+  "data_fingerprint": "6878883d7ff8127f613548b1ebad38331c245a8e6e9c2ef44c46fc2a2e098e0f",
+  "window": [
+    "2026-01-01",
+    "2026-06-30"
+  ],
+  "params": {
+    "n_estimators": 200,
+    "max_samples": "auto",
+    "contamination": "auto",
+    "n_jobs": 1
+  },
+  "seed": 0,
+  "models": {
+    "business": {
+      "features": [
+        "z_variable_cost_per_order",
+        "z_marketing_spend",
+        "z_refund_rate"
+      ],
+      "inputs": [
+        "z_variable_cost_per_order",
+        "z_marketing_spend",
+        "z_refund_rate"
+      ],
+      "scored_window": [
+        "2026-01-29",
+        "2026-06-30"
+      ],
+      "candidate_rate": 0.03
+    },
+    "category": {
+      "features": [
+        "z_net_sales",
+        "z_orders",
+        "z_avg_unit_price",
+        "z_discount_rate",
+        "z_returned_units",
+        "z_stockout_share"
+      ],
+      "inputs": [
+        "z_net_sales",
+        "z_orders",
+        "z_avg_unit_price",
+        "z_discount_rate",
+        "z_returned_units",
+        "z_stockout_share"
+      ],
+      "scored_window": [
+        "2026-01-29",
+        "2026-06-30"
+      ],
+      "candidate_rate": 0.02
+    },
+    "product": {
+      "features": [
+        "z_units",
+        "z_inventory_sales_gap",
+        "z_units_received",
+        "z_cover_vs_reorder",
+        "z_units_returned"
+      ],
+      "inputs": [
+        "z_units",
+        "z_inventory_sales_gap",
+        "z_units_received",
+        "z_cover_vs_reorder",
+        "z_units_returned",
+        "stockout_flag"
+      ],
+      "scored_window": [
+        "2026-01-29",
+        "2026-06-30"
+      ],
+      "candidate_rate": 0.005
+    }
+  },
+  "rule": {
+    "candidate": "score percentile above 1 - candidate_rate",
+    "evidence_z": 3.0,
+    "severity": {
+      "high": ">= 5.0",
+      "medium": ">= 4.0",
+      "low": ">= 3.0"
+    }
+  },
+  "inventory_sales_gap": {
+    "product_days_with_inventory": 73305,
+    "differing": 302,
+    "share_differing": 0.0041197735488711544
+  },
+  "packages": {
+    "python": "3.11.0",
+    "pandas": "3.1.0",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "disclaimer": "Unsupervised scores, not verified labels. Severity measures statistical deviation from the entity's own history, not confirmed financial or business impact."
+}

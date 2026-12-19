@@ -1,0 +1,447 @@
+{
+  "report_type": "validation",
+  "business_id": "fashion_retail",
+  "contract_version": "1.2.0",
+  "gate": "PASS_WITH_WARNINGS",
+  "failed_by_severity": {
+    "blocking": 0,
+    "warning": 3912
+  },
+  "results": 4319,
+  "inputs_sha256": {
+    "cleaning_log": "f1bc96998bf5c360845e8632ec3b44e03a574dfb3112e960c668c540f83fe429",
+    "cleaning_summary": "802c00f6d80d4fd0c7bd7f024720a52b5eaf47169178128c3ce3338b20180c70",
+    "findings": "ba2184a3fd60239f7ca93a30700800838707864d0015bd45b2f66b97887b6c30",
+    "processed/customers": "a17e2fe5a4e7c932fed912a115d10c9d96c364381fcd9c867b15b628a43e27a1",
+    "processed/expenses": "0a262b3b6eea89d862b8b375553972c224a8a4f39ddc049cd43d50ce0061f1df",
+    "processed/inventory": "04b97430687f2b639d9507b53e4018197db4f7c0b00abacbeb5f1aa380181e05",
+    "processed/marketing": "9aa73433e0dba4d7330b42ed31d47485854d5a97af6f9c4fcc19ed1bb88bdda1",
+    "processed/products": "fee95c4ad790a338348f8b6e2b5036aabd2d0f2ca2aece47910323ef7aeeecdd",
+    "processed/returns": "2d65e9066c8911c6653abb71b6dc816187e757be57c72b0338dee65f367f83c0",
+    "processed/sales": "8d7857973a8742f8d2e5cdec403e316cc9f6aaa99bd4b6af2cbd4c3ef1e21062",
+    "quarantine/customers": "6c85cfa16d57cf4b7c04006aa9822065616811ca202698959c1e3a144bcdc3ad",
+    "quarantine/expenses": "f28cc6e267fc2b0348ed0621866c70d0eaa7f2d71cc4d7befd00db4bfbf91b23",
+    "quarantine/inventory": "7d44e638c2540153bfb3eac30bc9e8083239266ff9a1379f4e3e4eb8d8f21b3e",
+    "quarantine/marketing": "b2ba40b1aa50f1602517bbab2305d50bcae968e32015b8455e9afed105b53450",
+    "quarantine/products": "0bf84835697c0ae9a8da3a4ae7fdc6436a5e08d7ed8e4a5b53e64c1454912e39",
+    "quarantine/returns": "04f98cbeaecb46ff258d1e0a1b3d2186685fd9fde5ddebd77f4b233d270672b6",
+    "quarantine/sales": "9207a463112bf62def9342f41016e143b0194e2cc8cdfcc2870ffbc8d3a18b62",
+    "raw/customers": "d821d3571e2db77cf58aa74d173dded778374aeff463dfc12b2810565b34b779",
+    "raw/expenses": "25569c140472242a4b773c210a6851ef43f979f816c4ea845685e7b0d8c8eaec",
+    "raw/inventory": "2a4210c76985aeb1faf6e78b37b10b081dabadce324b065bf1cd7dd69cb93e36",
+    "raw/marketing": "803842ae9c4f24f649e7058b87bdf8a1c5610fa1b96a2913be414e9fa54fce34",
+    "raw/products": "daf088529177ba529fbb8e090b64e852be0da1576356148272185692a134c66b",
+    "raw/returns": "b3495a6ffd08ec54850010ff1f49d986427bffccca5bf3967e4735b991bcd08e",
+    "raw/sales": "f86be1234b92c22727115c043a02fbac7bd925959bcf5ae19c8b043e94a2ee3e"
+  },
+  "settings": {
+    "non_restockable_reasons": [
+      "defective"
+    ],
+    "inventory": {
+      "inventory": "inventory",
+      "date": "snapshot_date",
+      "product": "product_id",
+      "units_sold": "units_sold",
+      "units_returned": "units_returned",
+      "sales": "sales",
+      "sale_key": "sale_id",
+      "sale_date": "order_date",
+      "sale_product": "product_id",
+      "sale_quantity": "quantity",
+      "returns": "returns",
+      "return_link": "sale_id",
+      "return_date": "return_date",
+      "return_quantity": "quantity",
+      "return_reason": "reason"
+    },
+    "totals": [
+      [
+        "sales",
+        "quantity"
+      ],
+      [
+        "sales",
+        "unit_price"
+      ],
+      [
+        "sales",
+        "discount_amount"
+      ],
+      [
+        "sales",
+        "net_amount"
+      ],
+      [
+        "returns",
+        "quantity"
+      ],
+      [
+        "returns",
+        "refund_amount"
+      ],
+      [
+        "expenses",
+        "amount"
+      ],
+      [
+        "marketing",
+        "spend"
+      ]
+    ]
+  },
+  "checks": {
+    "VAL_SCHEMA": {
+      "severity": "blocking",
+      "description": "Processed and quarantine files have exactly the expected columns and types",
+      "checked": 14,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_COUNTS": {
+      "severity": "blocking",
+      "description": "Every raw record is processed, quarantined or removed exactly once",
+      "checked": 7,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_KEY_UNIQUE": {
+      "severity": "blocking",
+      "description": "No duplicate keys in processed tables",
+      "checked": 252801,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_FK": {
+      "severity": "blocking",
+      "description": "Every mandatory link resolves to a processed parent (empty only where approved)",
+      "checked": 391548,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_TOTAL_SALES_UNITS": {
+      "severity": "blocking",
+      "description": "Inventory units_sold total = processed + quarantined sales quantity",
+      "checked": 1,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_TOTAL_RETURN_UNITS": {
+      "severity": "blocking",
+      "description": "Inventory units_returned total = processed + quarantined restockable return quantity (V6)",
+      "checked": 1,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_TOTALS": {
+      "severity": "blocking",
+      "description": "processed + quarantined + removed = raw + correction effect, per metric",
+      "checked": 8,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_APPROVED_EMPTY": {
+      "severity": "warning",
+      "description": "Approved empty value (D5/D6), kept and flagged by cleaning",
+      "checked": 306925,
+      "failed": 3851,
+      "not_checkable": 0
+    },
+    "VAL_LINE_ARITHMETIC": {
+      "severity": "warning",
+      "description": "quantity x unit_price - discount_amount = net_amount",
+      "checked": 153054,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_PRICE_VS_LIST": {
+      "severity": "warning",
+      "description": "unit_price within the approved ratio of the product's list_price",
+      "checked": 153054,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_ORDER_SAME_DATE": {
+      "severity": "warning",
+      "description": "All lines of an order have the same date",
+      "checked": 153054,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_REFUND_MATCHES_SALE": {
+      "severity": "warning",
+      "description": "refund = sale net x returned quantity / sold quantity",
+      "checked": 12901,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_RETURN_QTY_NOT_ABOVE_SALE": {
+      "severity": "warning",
+      "description": "Total returned quantity does not exceed the quantity sold",
+      "checked": 12901,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_RETURN_AFTER_SALE": {
+      "severity": "warning",
+      "description": "Return date is on or after the order date (same day allowed)",
+      "checked": 12901,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_INVENTORY_BALANCE": {
+      "severity": "warning",
+      "description": "opening + received + returned - sold = closing",
+      "checked": 73305,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_INVENTORY_CARRY_FORWARD": {
+      "severity": "warning",
+      "description": "opening_stock = previous day's closing_stock",
+      "checked": 72900,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_STOCKOUT_FLAG": {
+      "severity": "warning",
+      "description": "is_stockout is true exactly when closing_stock is 0",
+      "checked": 73305,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_INVENTORY_VS_SALES_DAY": {
+      "severity": "warning",
+      "description": "Per product and day, inventory units_sold vs processed sales quantity",
+      "checked": 73305,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_INVENTORY_VS_RETURNS_DAY": {
+      "severity": "warning",
+      "description": "Per product and day, inventory units_returned vs processed restockable returns (V6)",
+      "checked": 73305,
+      "failed": 57,
+      "not_checkable": 0
+    },
+    "VAL_COST_BELOW_PRICE": {
+      "severity": "warning",
+      "description": "unit_cost is below list_price",
+      "checked": 405,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_SUBCATEGORY_IN_CATEGORY": {
+      "severity": "warning",
+      "description": "subcategory belongs to the product's category",
+      "checked": 397,
+      "failed": 0,
+      "not_checkable": 8
+    },
+    "VAL_CLICKS_LE_IMPRESSIONS": {
+      "severity": "warning",
+      "description": "clicks do not exceed impressions",
+      "checked": 724,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_CHANNEL_MATCHES_CAMPAIGN": {
+      "severity": "warning",
+      "description": "campaign name starts with the channel",
+      "checked": 724,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_DATE_WINDOW": {
+      "severity": "warning",
+      "description": "Dates fall inside the business data window",
+      "checked": 252396,
+      "failed": 0,
+      "not_checkable": 0
+    },
+    "VAL_EXPENSE_TYPICAL": {
+      "severity": "warning",
+      "description": "Expense amount within the outlier ratio of its category median",
+      "checked": 384,
+      "failed": 4,
+      "not_checkable": 28
+    }
+  },
+  "unit_reconciliation": {
+    "sales": {
+      "inventory_units_sold": 191675.0,
+      "processed_sales_quantity": 191299.0,
+      "quarantined_sales_quantity": 376.0,
+      "quarantined_unreadable": 0,
+      "holds": true
+    },
+    "returns": {
+      "inventory_units_returned": 13509.0,
+      "processed_restockable_quantity": 13300.0,
+      "quarantined_restockable_quantity": 209.0,
+      "processed_non_restockable_quantity": 1949.0,
+      "quarantined_unreadable_quantity": 0,
+      "quarantined_unreadable_reason": 0,
+      "non_restockable_reasons": [
+        "defective"
+      ],
+      "holds": true
+    }
+  },
+  "totals_reconciliation": [
+    {
+      "dataset": "sales",
+      "metric": "quantity",
+      "raw": 237565.0,
+      "processed": 191299.0,
+      "quarantined": 376.0,
+      "removed": 3192.0,
+      "correction_effect": -42698.0,
+      "correction_effect_by_decision": {
+        "D1": -42698.0
+      },
+      "difference": 0.0,
+      "holds": true
+    },
+    {
+      "dataset": "sales",
+      "metric": "unit_price",
+      "raw": 392193677.0,
+      "processed": 369335446.0,
+      "quarantined": 782293.0,
+      "removed": 4936761.0,
+      "correction_effect": -17139177.0,
+      "correction_effect_by_decision": {
+        "D2": -17139177.0,
+        "conversions": 0.0
+      },
+      "difference": 0.0,
+      "holds": true
+    },
+    {
+      "dataset": "sales",
+      "metric": "discount_amount",
+      "raw": 22339739.95,
+      "processed": 22022562.7,
+      "quarantined": 39579.65,
+      "removed": 277597.6,
+      "correction_effect": 0.0,
+      "correction_effect_by_decision": {},
+      "difference": 0.0,
+      "holds": true
+    },
+    {
+      "dataset": "sales",
+      "metric": "net_amount",
+      "raw": 445429034.05,
+      "processed": 439318238.3,
+      "quarantined": 931844.35,
+      "removed": 5178951.4,
+      "correction_effect": 0.0,
+      "correction_effect_by_decision": {},
+      "difference": 0.0,
+      "holds": true
+    },
+    {
+      "dataset": "returns",
+      "metric": "quantity",
+      "raw": 15558.0,
+      "processed": 15249.0,
+      "quarantined": 235.0,
+      "removed": 74.0,
+      "correction_effect": 0.0,
+      "correction_effect_by_decision": {},
+      "difference": 0.0,
+      "holds": true
+    },
+    {
+      "dataset": "returns",
+      "metric": "refund_amount",
+      "raw": 39453687.1,
+      "processed": 38856008.9,
+      "quarantined": 553947.5,
+      "removed": 194546.9,
+      "correction_effect": 150816.2,
+      "correction_effect_by_decision": {
+        "D3": 150816.2
+      },
+      "difference": 0.0,
+      "holds": true
+    },
+    {
+      "dataset": "expenses",
+      "metric": "amount",
+      "raw": 65049373.74,
+      "processed": 65049373.74,
+      "quarantined": 0.0,
+      "removed": 0.0,
+      "correction_effect": 0.0,
+      "correction_effect_by_decision": {
+        "conversions": 0.0
+      },
+      "difference": 0.0,
+      "holds": true
+    },
+    {
+      "dataset": "marketing",
+      "metric": "spend",
+      "raw": 12106057.83,
+      "processed": 12106057.83,
+      "quarantined": 0.0,
+      "removed": 0.0,
+      "correction_effect": 0.0,
+      "correction_effect_by_decision": {},
+      "difference": 0.0,
+      "holds": true
+    }
+  ],
+  "inventory_gaps": {
+    "VAL_INVENTORY_VS_SALES_DAY": {
+      "classes": {
+        "explained": 302,
+        "unexplained": 0,
+        "inventory lower": 0
+      },
+      "units": {
+        "explained": "376",
+        "unexplained": "0",
+        "inventory lower": "0"
+      }
+    },
+    "VAL_INVENTORY_VS_RETURNS_DAY": {
+      "classes": {
+        "explained": 105,
+        "unexplained": 57,
+        "inventory lower": 0
+      },
+      "units": {
+        "explained": "134",
+        "unexplained": "75",
+        "inventory lower": "0"
+      }
+    }
+  },
+  "postponed_checks": {
+    "RET_REFUND_MATCHES_SALE": {
+      "dataset": "returns",
+      "postponed_by_detection": 37,
+      "validated_by": "VAL_REFUND_MATCHES_SALE",
+      "failures_now": 0,
+      "checked_now": 12901
+    },
+    "RET_TOTAL_QTY_NOT_ABOVE_SALE": {
+      "dataset": "returns",
+      "postponed_by_detection": 37,
+      "validated_by": "VAL_RETURN_QTY_NOT_ABOVE_SALE",
+      "failures_now": 0,
+      "checked_now": 12901
+    }
+  },
+  "notes": [
+    "Read-only: no input file was changed (checked by SHA-256 before publishing).",
+    "VAL_TOTALS: processed + quarantined + removed = raw + correction effect; correction effect = corrected - original value (D1, D2, D3; conversions have no effect).",
+    "Quarantined and removed records use their raw values; unreadable values are excluded from every term.",
+    "Inventory: defective returns are never restocked (V6); inventory never changes any record.",
+    "Inventory gaps explained by a quarantined record are severity 'info' and do not affect the gate."
+  ]
+}
