@@ -273,6 +273,9 @@ PROCESSED_READERS = {"read_parquet", "ParquetTableFormat", "PickleTableFormat", 
 NOT_PROJECT_CODE = {".venv", "venv", "env", "node_modules", ".git", "__pycache__", "data", ".pytest_cache"}
 ALLOWED = ("analytics/data.py", "core/paths.py")                 # the reader, and where the path is defined
 ALLOWED_FOLDERS = ("pipeline/quality/", "tests/", "Claude outputs/")   # Stage 2 producers/validator; tests; local helpers
+# ml/data.py may call read_parquet only for the verified daily marts (manifest, data fingerprint and
+# SHA-256 checked first); its processed tables come through analytics.data.load_dataset.
+ALLOWED_READS = {"ml/data.py": {"read_parquet"}}
 
 
 def _uses_processed_reader(source: str) -> list:
@@ -304,7 +307,8 @@ def test_only_analytics_data_reads_processed_data():
         posix = relative.as_posix()
         if NOT_PROJECT_CODE.intersection(relative.parts) or posix in ALLOWED or posix.startswith(ALLOWED_FOLDERS):
             continue
-        found = _uses_processed_reader(path.read_text(encoding="utf-8"))
+        found = [n for n in _uses_processed_reader(path.read_text(encoding="utf-8"))
+                 if n not in ALLOWED_READS.get(posix, ())]
         if found:
             offenders[posix] = found
     assert not offenders, offenders
