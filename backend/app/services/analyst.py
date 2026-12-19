@@ -15,10 +15,12 @@ The store is any object with create_conversation, get_conversation, list_convers
 SQLAlchemy store in backend.app.db.store; tests may use an in-memory one). No FastAPI or database import here.
 """
 
+import ipaddress
 import json
+import math
 import threading
 import time
-from collections import OrderedDict
+from collections import OrderedDict, deque
 
 from agents.analyst import ANSWERED, FALLBACK, HISTORY_TURNS, Analyst
 from agents.llm import LLMConfigError
@@ -59,6 +61,69 @@ def public_result(result: dict) -> dict:
     if status not in (ANSWERED, FALLBACK):
         out["notice"] = (result.get("markdown") or "").strip()
     return json_safe(out)
+
+
+# ----- public-demo usage limits -----
+
+HOUR_SECONDS, DAY_SECONDS = 3600, 86400
+MAX_TRACKED_CLIENTS = 10000
+
+
+def client_address(direct: str | None, forwarded_for: str | None, trusted_hops: int) -> str:
+    """The caller's address for usage limits. With no trusted proxy the direct connection is used. Behind N proxies
+    that each append to X-Forwarded-For, the N-th address from the right is the one the first trusted proxy saw;
+    anything further left can be sent by the client itself, so it is never used."""
+    if trusted_hops > 0 and forwarded_for:
+        hops = [part.strip() for part in forwarded_for.split(",") if part.strip()]
+        if len(hops) >= trusted_hops:
+            candidate = hops[-trusted_hops]
+            try:
+                return str(ipaddress.ip_address(candidate))
+            except ValueError:
+                pass
+    return direct or "unknown"
+
+
+class UsageLimiter:
+    """Sliding-window question limits for the public demo: per client per hour, and for the whole site per 24
+    hours (protects the LLM quota). In memory, so per process; the backend runs one worker. A limit of 0 is off."""
+
+    def __init__(self, per_client_hourly: int, daily: int, clock=time.monotonic):
+        self.per_client_hourly, self.daily, self._clock = per_client_hourly, daily, clock
+        self._lock = threading.Lock()
+        self._clients: OrderedDict = OrderedDict()
+        self._site: deque = deque()
+
+    @staticmethod
+    def _expire(times: deque, now: float, window: int) -> None:
+        while times and now - times[0] >= window:
+            times.popleft()
+
+    def acquire(self, client: str) -> None:
+        """Count one question for `client`, or raise ApiError 429 if a limit is reached (nothing is counted)."""
+        now = self._clock()
+        with self._lock:
+            self._expire(self._site, now, DAY_SECONDS)
+            if self.daily and len(self._site) >= self.daily:
+                hours = max(1, math.ceil((DAY_SECONDS - (now - self._site[0])) / HOUR_SECONDS))
+                raise ApiError(429, "rate_limited",
+                               f"The public demo has reached its limit of {self.daily} Analyst questions per day. "
+                               f"Please try again in about {hours} hour{'s' if hours != 1 else ''}.")
+            times = self._clients.get(client)
+            if times is not None:
+                self._expire(times, now, HOUR_SECONDS)
+                self._clients.move_to_end(client)
+            if self.per_client_hourly and times is not None and len(times) >= self.per_client_hourly:
+                minutes = max(1, math.ceil((HOUR_SECONDS - (now - times[0])) / 60))
+                raise ApiError(429, "rate_limited",
+                               f"You have reached the demo limit of {self.per_client_hourly} Analyst questions per "
+                               f"hour. Please try again in about {minutes} minute{'s' if minutes != 1 else ''}.")
+            if times is None:
+                times = self._clients[client] = deque()
+                while len(self._clients) > MAX_TRACKED_CLIENTS:
+                    self._clients.popitem(last=False)
+            times.append(now)
+            self._site.append(now)
 
 
 class AnalystService:

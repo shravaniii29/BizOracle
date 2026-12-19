@@ -57,6 +57,10 @@ function Sidebar({ open, onClose }) {
             })}
           </nav>
         </div>
+        <p style={{ margin: "0 0 0.75rem", padding: "0 0.75rem", fontSize: "0.6875rem", lineHeight: "1rem",
+                    color: "var(--on-surface-variant)", opacity: 0.8 }}>
+          Demo on synthetic fashion-retail data, not a real company.
+        </p>
         <div className={styles.sidebarFoot}>
           <div className={styles.status}>
             <span className={`${styles.statusDot} ${online ? "" : styles.statusDotOff}`} />

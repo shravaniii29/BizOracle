@@ -7,6 +7,13 @@
     BIZORACLE_BUSINESS  the business whose verified data is served; default fashion_retail
     ANALYST_MAX_LIVE_CONVERSATIONS  Analyst instances kept in memory (1-10000, default 200); others are rebuilt from
                    the database when their conversation continues
+    ANALYST_HOURLY_LIMIT_PER_CLIENT  questions one client (IP address) may ask the Analyst in any 60 minutes
+                   (0-10000, default 10; 0 = no limit)
+    ANALYST_DAILY_LIMIT  questions the whole site may ask the Analyst in any 24 hours, to protect the LLM quota
+                   (0-100000, default 60; 0 = no limit)
+    TRUSTED_PROXY_HOPS  how many proxies in front of the backend append to X-Forwarded-For (0-5, default 0). With 0
+                   the client is the direct connection; with N the client is the N-th address from the right of
+                   X-Forwarded-For (addresses further left can be set by the client and are never trusted)
 
 The Analyst's own settings (GROQ_API_KEY, LLM_MODEL, retries, rate governor) are read by agents.llm as before.
 Nothing here is ever returned by the API or logged.
@@ -31,6 +38,9 @@ class Settings:
     cors_origins: tuple = DEFAULT_CORS
     business_id: str = "fashion_retail"
     max_live_conversations: int = 200
+    analyst_hourly_limit_per_client: int = 10
+    analyst_daily_limit: int = 60
+    trusted_proxy_hops: int = 0
 
     @property
     def database_backend(self) -> str:
@@ -59,8 +69,16 @@ def load_settings(env=None) -> Settings:
         raise SettingsError("DATABASE_URL must be a PostgreSQL (or SQLite) URL")
     origins = tuple(o.strip().rstrip("/") for o in (env.get("CORS_ORIGINS") or "").split(",") if o.strip())
     business = (env.get("BIZORACLE_BUSINESS") or "fashion_retail").strip()
-    live = (env.get("ANALYST_MAX_LIVE_CONVERSATIONS") or "200").strip()
-    if not live.isdigit() or not 1 <= int(live) <= 10000:
-        raise SettingsError(f"ANALYST_MAX_LIVE_CONVERSATIONS must be an integer from 1 to 10000, got {live!r}")
+    live = _integer(env, "ANALYST_MAX_LIVE_CONVERSATIONS", 200, 1, 10000)
     return Settings(database_url=url, cors_origins=origins or DEFAULT_CORS, business_id=business,
-                    max_live_conversations=int(live))
+                    max_live_conversations=live,
+                    analyst_hourly_limit_per_client=_integer(env, "ANALYST_HOURLY_LIMIT_PER_CLIENT", 10, 0, 10000),
+                    analyst_daily_limit=_integer(env, "ANALYST_DAILY_LIMIT", 60, 0, 100000),
+                    trusted_proxy_hops=_integer(env, "TRUSTED_PROXY_HOPS", 0, 0, 5))
+
+
+def _integer(env, name: str, default: int, low: int, high: int) -> int:
+    raw = (env.get(name) or str(default)).strip()
+    if not raw.isdigit() or not low <= int(raw) <= high:
+        raise SettingsError(f"{name} must be an integer from {low} to {high}, got {raw!r}")
+    return int(raw)

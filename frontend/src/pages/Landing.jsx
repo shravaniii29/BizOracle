@@ -198,7 +198,7 @@ function Hero({ live }) {
           <p className={styles.heroText}>
             An intelligent business analytics platform that turns validated retail data into verified insights. Every
             figure comes from an audited KPI catalogue, and the AI Analyst answers only with numbers it can trace to a tool
-            result.
+            result. This demo runs on a synthetic fashion-retail dataset, not real company data.
           </p>
           <div className={styles.ctaRow}>
             <button type="button" className={styles.primaryCta} onClick={() => navigate("/app")}>
@@ -830,7 +830,7 @@ function Footer({ live }) {
           </div>
         </div>
         <div className={styles.footerBottom}>
-          <p>© 2026 BizOracle. Agentic AI business intelligence.</p>
+          <p>© 2026 BizOracle. Agentic AI business intelligence. Demo built on synthetic data; no real company or customer records.</p>
           <div className={styles.footerLinks}>
             <button type="button" onClick={() => scrollTo("features")}>Features</button>
             <button type="button" onClick={() => scrollTo("how-it-works")}>How It Works</button>

@@ -1,0 +1,44 @@
+# Render Blueprint for BizOracle: the FastAPI backend (Docker) and the React frontend (static site).
+# PostgreSQL is hosted separately (e.g. Neon free tier); paste its connection URL into DATABASE_URL.
+# Variables marked `sync: false` are secrets or deployment URLs: Render asks for them when the Blueprint is applied,
+# and they are never stored in this file.
+services:
+  - type: web
+    name: bizoracle-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL            # postgresql://...?sslmode=require
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CORS_ORIGINS            # the frontend's URL, e.g. https://bizoracle-web.onrender.com
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: ANALYST_HOURLY_LIMIT_PER_CLIENT
+        value: "10"
+      - key: ANALYST_DAILY_LIMIT
+        value: "60"
+      - key: TRUSTED_PROXY_HOPS      # Render's proxy appends the client address to X-Forwarded-For
+        value: "1"
+
+  - type: web
+    name: bizoracle-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite                # client-side routing: unknown paths load the app; real files are served as-is
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE           # the backend's URL, e.g. https://bizoracle-api.onrender.com
+        sync: false

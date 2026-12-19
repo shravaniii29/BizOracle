@@ -1,0 +1,33 @@
+# Keep the Docker build context small and free of secrets, raw data and the evaluation answer key.
+.git
+.gitignore
+.venv
+venv
+env
+.env
+.env.*
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+Claude outputs
+
+frontend
+tests
+docs
+evaluation
+pipeline/generate
+README.md
+LICENSE
+render.yaml
+
+data/raw
+data/ground_truth
+data/external
+data/analytics
+data/app
+data/samples
+data/quality_reports/*/profiling
+data/quality_reports/*/detection
+ml/artifacts/*.previous
+ml/artifacts/*.tmp-*
+ml/eval
